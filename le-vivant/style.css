@@ -151,10 +151,6 @@ button { font: inherit; color: inherit; }
   border: 1px solid transparent; border-radius: 2px; cursor: pointer;
   transition: background-color 0.35s var(--kurve), color 0.35s var(--kurve), border-color 0.35s var(--kurve);
 }
-.knopf--hell { background: var(--elfenbein); color: var(--nacht); }
-.knopf--hell:hover { background: var(--champagner-hell); }
-.knopf--linie { border-color: rgba(247, 244, 239, 0.55); color: var(--elfenbein); background: transparent; }
-.knopf--linie:hover { border-color: var(--elfenbein); background: rgba(247, 244, 239, 0.08); }
 .knopf--dunkel { background: var(--anthrazit); color: var(--elfenbein); }
 .knopf--dunkel:hover { background: var(--nacht); }
 .knopf--linie-dunkel { border-color: var(--anthrazit); color: var(--anthrazit); background: var(--elfenbein); }
@@ -173,12 +169,22 @@ button { font: inherit; color: inherit; }
   box-shadow: 0 6px 24px rgba(26, 25, 24, 0.10);
 }
 .sprachvorschlag p { flex: 1; }
+/* Desktop (geteiltes Hero): Vorschlag unten links in der Textspalte, nicht über dem Video */
+@media (min-width: 900px) and (min-aspect-ratio: 5/4) {
+  .sprachvorschlag { left: var(--rand); transform: none; width: min(480px, calc(42vw - 2 * var(--rand))); }
+}
 .sprachvorschlag a { font-weight: 500; white-space: nowrap; }
 .sprachvorschlag-zu { background: none; border: 0; font-size: 22px; line-height: 1; width: 40px; height: 40px; cursor: pointer; }
 
 /* ---------- Kopfzeile ---------- */
+/* Die Kopfzeile steht zuerst normal über dem Hero und wird erst „fest“ (bleibt oben),
+   wenn das Hero-Video aus dem Bild ist – so liegt sie nie auf dem Video. */
+.kopf-platz { height: var(--kopf); position: relative; z-index: 50; }
+.kopf.ist-fest { position: fixed; left: 0; right: 0; top: 0; animation: kopf-ein 0.45s var(--kurve); }
+@keyframes kopf-ein { from { transform: translateY(-100%); } to { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .kopf.ist-fest { animation: none; } }
 .kopf {
-  position: sticky; top: 0; z-index: 50;
+  position: relative; z-index: 50;
   height: var(--kopf);
   color: var(--anthrazit);
   transition: background-color 0.35s var(--kurve), color 0.35s var(--kurve), border-color 0.35s var(--kurve);
@@ -199,65 +205,83 @@ button { font: inherit; color: inherit; }
 .sprachen a[aria-current]::after { background: var(--champagner); }
 @media (min-width: 1000px) { .nav { display: flex; } .sprachen { padding-left: 24px; border-left: 1px solid currentColor; border-left-color: color-mix(in srgb, currentColor 25%, transparent); } }
 
-/* ---------- 1. Hero ---------- */
-.hero {
-  position: relative;
-  margin-top: calc(var(--kopf) * -1);
-  min-height: 100svh;
-  background: var(--nacht);
-  color: var(--elfenbein);
-  overflow: hidden;
-  isolation: isolate;
-  display: flex;
+/* ---------- 1. Hero mit Video ----------
+   Grundregel: Schrift, Knöpfe, Kopfzeile und Handy-Leiste liegen NIE auf dem Video.
+   Handy/Tablet hoch: Video oben (66 % der Bildschirmhöhe), Text darunter auf Elfenbein.
+   Desktop/quer: geteilt – links Textspalte auf Elfenbein, rechts das Video randlos. */
+.hero { position: relative; background: var(--elfenbein); color: var(--anthrazit); }
+.hero-medien {
+  position: relative; overflow: hidden;
+  height: 66vh; height: 66svh; min-height: 300px;
+  background: #E8E2D8;
 }
-.hero-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; opacity: 0; transition: opacity 1.6s var(--kurve); }
-.hero-laeuft .hero-canvas { opacity: 1; }
-/* Standbild, wenn es keinen Effekt gibt (kein WebGL, „Bewegung reduzieren“, kein JavaScript) */
-.ohne-effekt .hero, html:not(.js) .hero { background: var(--nacht) url("media/hero-standbild.webp") center / cover no-repeat; }
-@media (max-width: 760px) { .ohne-effekt .hero, html:not(.js) .hero { background-image: url("media/hero-standbild-hoch.webp"); } }
-.hero::after { /* ruhiger Grund unter dem Text */
-  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  background:
-    linear-gradient(to bottom, rgba(26, 25, 24, 0.7) 0, rgba(26, 25, 24, 0) 150px),
-    linear-gradient(to top, rgba(26, 25, 24, 0.78) 0%, rgba(26, 25, 24, 0.35) 38%, rgba(26, 25, 24, 0) 62%);
+.hero-medien picture, .hero-poster, .hero-video {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover;
+  /* Bildausschnitt: Desktop-Fassung → Hände, Kamm und Haar; Handy-Fassung → Profil und Haar */
+  object-position: 40% 38%;
 }
-.hero-inhalt {
-  width: 100%; max-width: var(--breite); margin: 0 auto;
-  padding: calc(var(--kopf) + 48px) var(--rand) clamp(32px, 6vh, 64px);
-  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(16px, 2vw, 32px);
-  align-content: end;
-}
-.hero-gruss { grid-column: 1 / -1; font-family: var(--serif); font-style: italic; font-size: clamp(20px, 2.2vw, 28px); color: var(--champagner-hell); min-height: 1.4em; margin-bottom: 4px; }
-.hero-gruss span { display: inline-block; transition: filter 0.26s var(--kurve), opacity 0.26s var(--kurve); }
+.hero-video { opacity: 0; transition: opacity 0.9s var(--kurve); }
+.video-laeuft .hero-video { opacity: 1; }
+@media (max-aspect-ratio: 3/5) { .hero-poster, .hero-video { object-position: 45% 30%; } }
+
+.hero-inhalt { max-width: var(--breite); margin: 0 auto; padding: 22px var(--rand) 56px; }
+.hero-gruss { font-family: var(--serif); font-style: italic; font-size: clamp(19px, 2vw, 26px); color: var(--grau); min-height: 1.4em; }
+.hero-gruss span { display: inline-block; transition: filter 0.26s var(--kurve), clip-path 0.26s var(--kurve); clip-path: inset(-10% -5% -10% -5%); }
 .hero-gruss span:lang(ko), .hero-gruss span:lang(ja), .hero-gruss span:lang(zh) { font-style: normal; font-size: 0.86em; }
-.hero-gruss .gruss-aus { filter: blur(6px); opacity: 0; }
+/* Wechsel unscharf → scharf mit Masken-Blende (keine halb durchsichtige Schrift) */
+.hero-gruss .gruss-aus { filter: blur(6px); clip-path: inset(50% -5% 50% -5%); }
 .hero-marke {
-  grid-column: 1 / -1;
   font-family: "Cormorant Garamond", Georgia, serif; font-weight: 400;
-  font-size: clamp(84px, 22vw, 330px);
-  line-height: 0.78; letter-spacing: -0.045em;
-  margin: 0 0 clamp(28px, 4vh, 48px) -0.04em;
+  font-size: clamp(76px, 21vw, 150px);
+  line-height: 0.82; letter-spacing: -0.045em;
+  margin: 0 0 28px -0.04em;
 }
-.hero-text { grid-column: 1 / -1; max-width: 560px; }
-.hero-zeile { font-size: 12px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--champagner-hell); margin-bottom: 14px; }
+.hero-text { max-width: 520px; }
+.hero-zeile { font-size: 12px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--grau); margin-bottom: 12px; }
 :lang(ko) .hero-zeile, :lang(ja) .hero-zeile, :lang(zh) .hero-zeile { letter-spacing: 0.06em; font-size: 13px; }
-.hero-satz { font-size: clamp(18px, 1.6vw, 21px); font-weight: 300; line-height: 1.5; margin-bottom: 28px; text-wrap: pretty; }
-.hero-aktionen { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 26px; }
-.hero-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; font-size: 14px; }
-.bewertung { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: var(--elfenbein); }
+.hero-satz { font-size: clamp(18px, 1.5vw, 21px); font-weight: 300; line-height: 1.5; margin-bottom: 26px; text-wrap: pretty; }
+.hero-aktionen { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
+.hero-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; font-size: 14px; }
+.bewertung { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: var(--anthrazit); }
 .bewertung svg { color: var(--champagner); }
 .bewertung:hover span { text-decoration: underline; text-underline-offset: 3px; }
-.status { display: inline-flex; align-items: center; gap: 9px; color: #D8D3CB; }
-.status-punkt { width: 7px; height: 7px; border-radius: 50%; background: var(--grau-dunkel); position: relative; }
-.status.ist-offen .status-punkt { background: var(--champagner-hell); }
+.status { display: inline-flex; align-items: center; gap: 9px; color: var(--grau); }
+.status-punkt { width: 7px; height: 7px; border-radius: 50%; background: #B5AFA6; position: relative; }
+.status.ist-offen .status-punkt { background: var(--champagner); }
 .status.ist-offen .status-punkt::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 1px solid var(--champagner); animation: puls 2.6s var(--kurve) infinite; }
 @keyframes puls { 0% { transform: scale(0.6); opacity: 0.9; } 70%, 100% { transform: scale(1.9); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .status.ist-offen .status-punkt::after { animation: none; opacity: 0.5; } }
+/* kleiner Pause-Knopf – liegt in der Textspalte, nie auf dem Video */
+.hero-pause {
+  width: 32px; height: 32px; border-radius: 50%; margin-left: auto;
+  display: inline-grid; place-items: center;
+  background: none; border: 1px solid var(--linie); color: var(--grau); cursor: pointer;
+  transition: border-color 0.3s, color 0.3s;
+}
+.hero-pause:hover { border-color: var(--anthrazit); color: var(--anthrazit); }
 
-@media (min-width: 900px) {
-  .hero-marke { grid-column: 1 / 13; }
-  .hero-text { grid-column: 8 / 13; }
-  .hero-inhalt { row-gap: 0; }
+/* Geteiltes Layout: breite, querformatige Bildschirme */
+@media (min-width: 900px) and (min-aspect-ratio: 5/4) {
+  .hero {
+    display: grid; grid-template-columns: minmax(0, 42fr) minmax(0, 58fr);
+    /* Höhe so, dass die Videospalte ca. 4 : 3 ist – dann bleiben Hände, Kamm und Haar im Bild */
+    height: clamp(560px, 43.5vw, calc(100svh - 95px));
+  }
+  .hero-medien { grid-column: 2; grid-row: 1; height: auto; min-height: 0; }
+  .hero-poster, .hero-video { object-position: 36% 40%; }
+  .hero-inhalt {
+    grid-column: 1; grid-row: 1; margin: 0; max-width: none;
+    padding: clamp(28px, 6vh, 72px) clamp(28px, 3.6vw, 64px) clamp(28px, 5vh, 56px) var(--rand);
+    display: flex; flex-direction: column; justify-content: space-between; gap: 32px;
+  }
+  .hero-marke { font-size: clamp(84px, 9.6vw, 196px); margin-bottom: 0; }
+  .hero-text { max-width: 500px; }
+}
+@media (min-width: 900px) and (min-aspect-ratio: 5/4) and (max-height: 760px) {
+  .hero-marke { font-size: clamp(72px, 8vw, 150px); }
+  .hero-satz { margin-bottom: 18px; }
+  .hero-aktionen { margin-bottom: 16px; }
 }
 
 /* ---------- 2. Signature ---------- */

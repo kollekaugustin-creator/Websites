@@ -54,6 +54,7 @@
     <button type="button" class="sprachvorschlag-zu" data-vorschlag-zu><span aria-hidden="true">×</span><span class="vh" data-t="sprachhinweis_zu">Hinweis schließen</span></button>
   </div>
 
+  <div class="kopf-platz">
   <header class="kopf" data-kopf>
     <div class="kopf-innen">
       <a class="logo" href="#top" aria-label="Le VIVANT">le vivant</a>
@@ -73,21 +74,31 @@
       </nav>
     </div>
   </header>
+  </div>
 
   <main id="inhalt">
 
-    <!-- 1. Hero mit Shader „Seidenhaar“ -->
-    <section class="hero" id="top" data-hero data-dunkel aria-labelledby="hero-titel">
-      <canvas class="hero-canvas" aria-hidden="true"></canvas>
+    <!-- 1. Hero mit Video (cottonbro studio / Pexels). Das Motiv liegt nie unter Schrift:
+         Desktop = geteiltes Layout (Text links, Video rechts), Handy = Video oben, Text darunter. -->
+    <section class="hero" id="top" data-hero aria-labelledby="hero-titel">
+      <div class="hero-medien" data-hero-medien>
+        <picture>
+          <source type="image/webp" media="(max-aspect-ratio: 3/5)" srcset="../media/hero-handy.webp">
+          <img class="hero-poster" src="../media/hero-desktop.webp" alt="" width="1920" height="1012" fetchpriority="high" decoding="async">
+        </picture>
+        <video class="hero-video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-hero-video></video>
+      </div>
       <div class="hero-inhalt">
-        <p class="hero-gruss" aria-hidden="true"><span data-gruss>Willkommen</span></p>
-        <h1 class="hero-marke" id="hero-titel"><span class="vh">Le VIVANT – </span>le vivant</h1>
+        <div class="hero-kopf">
+          <p class="hero-gruss" aria-hidden="true"><span data-gruss>Willkommen</span></p>
+          <h1 class="hero-marke" id="hero-titel"><span class="vh">Le VIVANT – </span>le vivant</h1>
+        </div>
         <div class="hero-text">
           <p class="hero-zeile" data-t="hero_zeile"></p>
           <p class="hero-satz" data-t="hero_satz"></p>
           <div class="hero-aktionen">
-            <a class="knopf knopf--hell" data-link="buchen" href="#" target="_blank" rel="noopener" data-t="btn_buchen">Termin buchen</a>
-            <a class="knopf knopf--linie" data-link="tel" href="#" data-t="btn_anrufen">Anrufen</a>
+            <a class="knopf knopf--dunkel" data-link="buchen" href="#" target="_blank" rel="noopener" data-t="btn_buchen">Termin buchen</a>
+            <a class="knopf knopf--linie-dunkel" data-link="tel" href="#" data-t="btn_anrufen">Anrufen</a>
           </div>
           <div class="hero-meta">
             <a class="bewertung" data-link="google" href="#" target="_blank" rel="noopener">
@@ -95,6 +106,9 @@
               <span data-bewertung></span>
             </a>
             <p class="status" data-status hidden><span class="status-punkt" aria-hidden="true"></span><span data-status-text></span></p>
+            <button class="hero-pause" type="button" data-hero-pause hidden aria-label="Video anhalten">
+              <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path data-pause-icon d="M7 5h3v14H7zM14 5h3v14h-3z" fill="currentColor"/></svg>
+            </button>
           </div>
         </div>
       </div>

@@ -260,6 +260,8 @@ collections:
           - { label: "Start: kleine Zeile über dem Satz", name: hero_zeile, widget: string, i18n: true, required: false }
           - { label: "Start: Satz unter dem Schriftzug", name: hero_satz, widget: text, i18n: true, required: false }
           - { label: "Start: Google-Bewertung", name: bewertung, widget: string, i18n: true, required: false, hint: "{wert} und {anzahl} werden automatisch ersetzt – bitte stehen lassen." }
+          - { label: "Start: Video anhalten (unsichtbar)", name: video_anhalten, widget: string, i18n: true, required: false, hint: "Beschriftung des kleinen Pause-Knopfs für Screenreader." }
+          - { label: "Start: Video abspielen (unsichtbar)", name: video_abspielen, widget: string, i18n: true, required: false }
           - { label: "Live-Status: geöffnet", name: status_offen, widget: string, i18n: true, required: false, hint: "{zeit} = Schließzeit, wird automatisch eingesetzt." }
           - { label: "Live-Status: geschlossen", name: status_zu, widget: string, i18n: true, required: false, hint: "{tag} und {zeit} = nächster Öffnungstag und -zeit, automatisch." }
           - { label: "Live-Status: öffnet heute noch", name: status_zu_heute, widget: string, i18n: true, required: false, hint: "{zeit} wird automatisch eingesetzt." }

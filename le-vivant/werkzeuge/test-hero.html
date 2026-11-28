@@ -1,9 +1,0 @@
-<!doctype html><meta charset=utf-8><title>Test Hero</title><meta name="robots" content="noindex">
-<style>html,body{margin:0;height:100%;background:#000}canvas{display:block;width:100vw;height:100vh}</style>
-<div><canvas id=c></canvas></div>
-<script type=module>
-import {start} from "../js/seidenhaar.js";
-window.fx = start(document.getElementById('c'), {});
-const t = new URLSearchParams(location.search).get('t'); if (t) window.fx.einzelbild(+t);
-window.fertig = true;
-</script>

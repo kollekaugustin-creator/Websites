@@ -1,8 +1,8 @@
 // =====================================================================
-// Erzeugt die Standbilder für Besucher ohne WebGL oder mit
-// „Bewegung reduzieren“ – direkt aus den echten Effekten:
-//   media/hero-standbild.webp, media/hero-standbild-hoch.webp
+// Erzeugt die Standbilder der 3D-Strähne für Besucher ohne WebGL oder mit
+// „Bewegung reduzieren“ – direkt aus dem echten Effekt:
 //   media/straehne-glatt.webp, -welle.webp, -locke.webp
+// (Die Poster des Hero-Videos entstehen beim Aufbereiten des Videos, siehe LIESMICH.md.)
 //
 // Aufruf (im Ordner le-vivant):  node werkzeuge/standbilder.mjs
 // =====================================================================
@@ -16,14 +16,6 @@ const ziel = (n) => path.join(REPO, "le-vivant/media", n);
 function speichern(name, dataUrl) {
   fs.writeFileSync(ziel(name), Buffer.from(dataUrl.split(",")[1], "base64"));
   console.log("geschrieben:", name);
-}
-
-// Hero (quer und hoch)
-for (const [name, w, h] of [["hero-standbild.webp", 1600, 1000], ["hero-standbild-hoch.webp", 780, 1500]]) {
-  await seite.setViewportSize({ width: w, height: h });
-  await seite.goto("http://site.test/le-vivant/werkzeuge/test-hero.html?t=20");
-  await seite.waitForTimeout(800);
-  speichern(name, await seite.evaluate(() => { window.fx.einzelbild(20); return document.querySelector("canvas").toDataURL("image/webp", 0.8); }));
 }
 
 // Strähne in drei Formen, auf Elfenbein

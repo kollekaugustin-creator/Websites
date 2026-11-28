@@ -5,7 +5,7 @@
 //    Texte je Sprache, Preise, Öffnungszeiten, Team, Galerie.
 // 2. Live-Status „Jetzt geöffnet“ / „Geschlossen – öffnet …“ (Zeitzone Berlin).
 // 3. Sprachwechsel ohne Neuladen, mit weicher Überblendung (Effekt 3).
-// 4. Effekte nachladen: Seidenhaar (Hero) und 3D-Strähne (Signature).
+// 4. Hero-Video (Handy- oder Desktop-Fassung) und 3D-Strähne (Signature).
 //
 // Fehlt eine Übersetzung, wird der deutsche Text gezeigt.
 // =====================================================================
@@ -180,6 +180,7 @@ function alles() {
     anzahl: new Intl.NumberFormat(LOCALE[sprache]).format(e.google_anzahl),
   }));
 
+  pauseKnopfBeschriften();
   leistungen();
   signatur();
   salon();
@@ -546,17 +547,20 @@ function gruss(nurSetzen) {
 function kopfzeile() {
   const kopf = $("[data-kopf]");
   const leiste = $("[data-handy-leiste]");
-  const hero = $("[data-hero]");
+  const medien = $("[data-hero-medien]");
   const dunkle = $$("[data-dunkel]");
   let geplant = false;
   function pruefen() {
     geplant = false;
-    const y = kopf.getBoundingClientRect().bottom - 8;
+    const y = 56;
     const aufDunkel = dunkle.some((d) => { const r = d.getBoundingClientRect(); return r.top <= y && r.bottom >= y; });
     kopf.classList.toggle("auf-dunkel", aufDunkel);
-    kopf.classList.toggle("mit-grund", window.scrollY > 40);
-    const heroR = hero.getBoundingClientRect();
-    leiste.classList.toggle("ist-sichtbar", heroR.bottom < window.innerHeight * 0.4);
+    // Fest oben erst, wenn das Video ganz aus dem Bild ist (vorher liegt die Kopfzeile normal über dem Hero)
+    const videoWeg = medien.getBoundingClientRect().bottom <= 0;
+    kopf.classList.toggle("ist-fest", videoWeg);
+    kopf.classList.toggle("mit-grund", videoWeg);
+    // Die Leiste unten erscheint erst, wenn das Video ganz aus dem Bild ist – sie verdeckt es also nie
+    leiste.classList.toggle("ist-sichtbar", medien.getBoundingClientRect().bottom <= 0);
   }
   window.addEventListener("scroll", () => { if (!geplant) { geplant = true; requestAnimationFrame(pruefen); } }, { passive: true });
   window.addEventListener("resize", pruefen, { passive: true });
@@ -592,22 +596,69 @@ function webglMoeglich() {
 }
 const handy = () => window.matchMedia("(max-width: 760px)").matches;
 
+// --------------------------------------------------------------------
+// Hero-Video
+// - Hochformat-Bildschirm → Handy-Fassung (720 × 1280), sonst Desktop-Fassung (1920 breit).
+//   Es wird immer nur EINE Fassung geladen. Gleiche Regel wie beim Poster-Bild im HTML.
+// - Startet erst nach dem Laden der Seite; vorher ist das Poster zu sehen.
+// - Pausiert außerhalb des Bildschirms und im Hintergrund-Tab.
+// - Bei „Bewegung reduzieren“ oder „Daten sparen“ bleibt es beim Poster.
+// --------------------------------------------------------------------
+const HOCHFORMAT = "(max-aspect-ratio: 3/5)";
+let videoAngehalten = false;
+function pauseKnopfBeschriften() {
+  const k = $("[data-hero-pause]");
+  if (!k) return;
+  const v = $("[data-hero-video]");
+  const laeuft = v && !v.paused;
+  k.setAttribute("aria-label", t(laeuft ? "video_anhalten" : "video_abspielen"));
+  k.querySelector("[data-pause-icon]").setAttribute("d", laeuft ? "M7 5h3v14H7zM14 5h3v14h-3z" : "M8 5l11 7-11 7z");
+}
+function heroVideo() {
+  const video = $("[data-hero-video]");
+  const knopf = $("[data-hero-pause]");
+  if (!video) return;
+  const datenSparen = navigator.connection && navigator.connection.saveData;
+  if (bewegungReduziert || datenSparen || /[?&]video=aus/.test(location.search)) return;
+  const hoch = window.matchMedia(HOCHFORMAT);
+  let fassung = "";
+  function quellen() {
+    const neu = hoch.matches ? "handy" : "desktop";
+    if (neu === fassung) return;
+    fassung = neu;
+    html.classList.remove("video-laeuft");
+    video.replaceChildren(
+      Object.assign(document.createElement("source"), { src: new URL(`media/hero-${neu}.webm`, ROOT).href, type: "video/webm" }),
+      Object.assign(document.createElement("source"), { src: new URL(`media/hero-${neu}.mp4`, ROOT).href, type: "video/mp4" }),
+    );
+    video.preload = "metadata";
+    video.load();
+    abspielen();
+  }
+  let sichtbar = true;
+  function abspielen() {
+    if (sichtbar && !document.hidden && !videoAngehalten) video.play().catch(() => {});
+    else video.pause();
+  }
+  video.addEventListener("playing", () => { html.classList.add("video-laeuft"); pauseKnopfBeschriften(); });
+  video.addEventListener("pause", pauseKnopfBeschriften);
+  knopf.hidden = false;
+  knopf.addEventListener("click", () => { videoAngehalten = !video.paused; abspielen(); pauseKnopfBeschriften(); });
+  new IntersectionObserver((e) => { sichtbar = e[0].isIntersecting; abspielen(); }).observe(video);
+  document.addEventListener("visibilitychange", abspielen);
+  hoch.addEventListener?.("change", quellen);
+  const los = () => setTimeout(quellen, 200);
+  if (document.readyState === "complete") los(); else window.addEventListener("load", los, { once: true });
+}
+
 function effekte() {
+  // Gilt nur noch für die 3D-Strähne.
   // Zum Testen: ?effekte=aus (immer Standbild) oder ?effekte=an (auch bei Software-Grafik)
   const testAus = /[?&]effekte=aus/.test(location.search);
   const testAn = /[?&]effekte=an/.test(location.search);
   const mitEffekt = !bewegungReduziert && !testAus && (testAn || webglMoeglich());
   html.classList.add(mitEffekt ? "mit-effekt" : "ohne-effekt");
   if (!mitEffekt) return;
-
-  // Hero: nach dem Laden der Seite starten (blockiert den ersten Aufbau nicht)
-  const heroStarten = () => import("./seidenhaar.js").then((m) => {
-    const fx = m.start($(".hero-canvas"), { handy: handy() });
-    if (fx) requestAnimationFrame(() => html.classList.add("hero-laeuft"));
-    else html.classList.replace("mit-effekt", "ohne-effekt");
-  }).catch(() => html.classList.replace("mit-effekt", "ohne-effekt"));
-  if (document.readyState === "complete") setTimeout(heroStarten, 50);
-  else window.addEventListener("load", () => setTimeout(heroStarten, 50), { once: true });
 
   // 3D-Strähne: erst laden, wenn der Abschnitt in Sichtweite kommt
   const sek = $("[data-signatur]");
@@ -659,6 +710,7 @@ async function start() {
   kopfzeile();
   karte();
   gruss();
+  heroVideo();
   effekte();
   // Status jede Minute aktualisieren
   setInterval(() => { status(); hinweisleiste(); }, 60000);

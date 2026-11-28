@@ -48,6 +48,7 @@
     <button type="button" class="sprachvorschlag-zu" data-vorschlag-zu=""><span aria-hidden="true">×</span><span class="vh" data-t="sprachhinweis_zu">閉じる</span></button>
   </div>
 
+  <div class="kopf-platz">
   <header class="kopf" data-kopf="">
     <div class="kopf-innen">
       <a class="logo" href="#top" aria-label="Le VIVANT">le vivant</a>
@@ -67,21 +68,31 @@
       </nav>
     </div>
   </header>
+  </div>
 
   <main id="inhalt">
 
-    <!-- 1. Hero mit Shader „Seidenhaar“ -->
-    <section class="hero" id="top" data-hero="" data-dunkel="" aria-labelledby="hero-titel">
-      <canvas class="hero-canvas" aria-hidden="true"></canvas>
+    <!-- 1. Hero mit Video (cottonbro studio / Pexels). Das Motiv liegt nie unter Schrift:
+         Desktop = geteiltes Layout (Text links, Video rechts), Handy = Video oben, Text darunter. -->
+    <section class="hero" id="top" data-hero="" aria-labelledby="hero-titel">
+      <div class="hero-medien" data-hero-medien="">
+        <picture>
+          <source type="image/webp" media="(max-aspect-ratio: 3/5)" srcset="../media/hero-handy.webp">
+          <img class="hero-poster" src="../media/hero-desktop.webp" alt="" width="1920" height="1012" fetchpriority="high" decoding="async">
+        </picture>
+        <video class="hero-video" muted="" loop="" playsinline="" preload="none" aria-hidden="true" tabindex="-1" data-hero-video=""></video>
+      </div>
       <div class="hero-inhalt">
-        <p class="hero-gruss" aria-hidden="true"><span data-gruss="">Willkommen</span></p>
-        <h1 class="hero-marke" id="hero-titel"><span class="vh">Le VIVANT – </span>le vivant</h1>
+        <div class="hero-kopf">
+          <p class="hero-gruss" aria-hidden="true"><span data-gruss="">Willkommen</span></p>
+          <h1 class="hero-marke" id="hero-titel"><span class="vh">Le VIVANT – </span>le vivant</h1>
+        </div>
         <div class="hero-text">
           <p class="hero-zeile" data-t="hero_zeile">デュッセルドルフ日本人街の韓国系ヘアサロン</p>
           <p class="hero-satz" data-t="hero_satz">韓国の技術による韓国パーマ、デジタルパーマ、縮毛矯正。中央駅から徒歩5分です。</p>
           <div class="hero-aktionen">
-            <a class="knopf knopf--hell" data-link="buchen" href="https://connect.shore.com/bookings/le-vivant/services?locale=en" target="_blank" rel="noopener" data-t="btn_buchen">予約する</a>
-            <a class="knopf knopf--linie" data-link="tel" href="tel:+4917662012031" data-t="btn_anrufen">電話する</a>
+            <a class="knopf knopf--dunkel" data-link="buchen" href="https://connect.shore.com/bookings/le-vivant/services?locale=en" target="_blank" rel="noopener" data-t="btn_buchen">予約する</a>
+            <a class="knopf knopf--linie-dunkel" data-link="tel" href="tel:+4917662012031" data-t="btn_anrufen">電話する</a>
           </div>
           <div class="hero-meta">
             <a class="bewertung" data-link="google" href="https://www.google.com/search?q=Le+VIVANT+Kurf%C3%BCrstenstra%C3%9Fe+30+D%C3%BCsseldorf&amp;hl=de#lrd=0x47b8cb5c2083e5bd:0x6512e9e90244d34d,1" target="_blank" rel="noopener">
@@ -89,6 +100,9 @@
               <span data-bewertung="">Google評価 4.9・口コミ283件</span>
             </a>
             <p class="status" data-status="" hidden=""><span class="status-punkt" aria-hidden="true"></span><span data-status-text=""></span></p>
+            <button class="hero-pause" type="button" data-hero-pause="" hidden="" aria-label="動画を再生">
+              <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path data-pause-icon="" d="M8 5l11 7-11 7z" fill="currentColor"></path></svg>
+            </button>
           </div>
         </div>
       </div>
