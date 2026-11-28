@@ -1,0 +1,391 @@
+# =====================================================================
+# Decap CMS – Einstellungen für Le VIVANT
+# Anleitung für die Inhaber: ../CMS-ANLEITUNG.md
+#
+# Grundsatz: Was in allen Sprachen gleich ist (Zeiten, Preise, Fotos),
+# wird nur EINMAL gepflegt. Nur Texte gibt es pro Sprache.
+# =====================================================================
+
+backend:
+  name: github
+  repo: kollekaugustin-creator/Websites
+  branch: main
+  # Anmeldung über GitHub; Netlify vermittelt den Login (OAuth)
+  base_url: https://api.netlify.com
+  site_domain: verdant-otter-b71e26.netlify.app
+  commit_messages:
+    create: "Le VIVANT (CMS): {{collection}} „{{slug}}“ angelegt"
+    update: "Le VIVANT (CMS): {{collection}} „{{slug}}“ geändert"
+    delete: "Le VIVANT (CMS): {{collection}} „{{slug}}“ gelöscht"
+    uploadMedia: "Le VIVANT (CMS): Foto „{{path}}“ hochgeladen"
+    deleteMedia: "Le VIVANT (CMS): Foto „{{path}}“ gelöscht"
+
+# Nur zum Testen auf dem eigenen Rechner (npx decap-server) – im Internet ohne Wirkung
+local_backend: true
+
+# Änderungen erst als Entwurf speichern, dann „veröffentlichen“
+publish_mode: editorial_workflow
+
+locale: de
+site_url: https://verdant-otter-b71e26.netlify.app/le-vivant/
+display_url: https://verdant-otter-b71e26.netlify.app/le-vivant/
+logo_url: https://verdant-otter-b71e26.netlify.app/le-vivant/media/favicon.svg
+
+media_folder: le-vivant/media/uploads
+public_folder: /le-vivant/media/uploads
+
+i18n:
+  structure: single_file
+  locales: [de, en, ko, ja, zh]
+  default_locale: de
+
+collections:
+  - name: einstellungen
+    label: "Einstellungen (alle Sprachen)"
+    description: "Öffnungszeiten, Sondertage, Telefon, Links und Hinweis-Leiste. Gilt automatisch für alle fünf Sprachen."
+    editor: { preview: false }
+    files:
+      - name: einstellungen
+        label: "Öffnungszeiten, Sondertage & Kontakt"
+        file: le-vivant/content/einstellungen.json
+        format: json
+        fields:
+          - label: "Öffnungszeiten (normale Woche)"
+            name: oeffnungszeiten
+            widget: object
+            collapsed: false
+            hint: "Uhrzeiten immer mit Doppelpunkt, z. B. 09:00. An Ruhetagen „geschlossen“ anhaken."
+            fields:
+              - label: "Montag"
+                name: mo
+                widget: object
+                summary: "{{fields.von}}–{{fields.bis}}"
+                fields:
+                  - { label: "geschlossen", name: geschlossen, widget: boolean, default: false }
+                  - { label: "von", name: von, widget: string, required: false, pattern: ['^$|^([01][0-9]|2[0-3]):[0-5][0-9]$', 'Bitte als Uhrzeit mit Doppelpunkt eingeben, z. B. 09:30 oder 18:00'] }
+                  - { label: "bis", name: bis, widget: string, required: false, pattern: ['^$|^([01][0-9]|2[0-3]):[0-5][0-9]$', 'Bitte als Uhrzeit mit Doppelpunkt eingeben, z. B. 09:30 oder 18:00'] }
+              - label: "Dienstag"
+                name: di
+                widget: object
+                summary: "{{fields.von}}–{{fields.bis}}"
+                fields:
+                  - { label: "geschlossen", name: geschlossen, widget: boolean, default: false }
+                  - { label: "von", name: von, widget: string, required: false, pattern: ['^$|^([01][0-9]|2[0-3]):[0-5][0-9]$', 'Bitte als Uhrzeit mit Doppelpunkt eingeben, z. B. 09:30 oder 18:00'] }
+                  - { label: "bis", name: bis, widget: string, required: false, pattern: ['^$|^([01][0-9]|2[0-3]):[0-5][0-9]$', 'Bitte als Uhrzeit mit Doppelpunkt eingeben, z. B. 09:30 oder 18:00'] }
+              - label: "Mittwoch"
+                name: mi
+                widget: object
+                summary: "{{fields.von}}–{{fields.bis}}"
+                fields:
+                  - { label: "geschlossen", name: geschlossen, widget: boolean, default: false }
+                  - { label: "von", name: von, widget: string, required: false, pattern: ['^$|^([01][0-9]|2[0-3]):[0-5][0-9]$', 'Bitte als Uhrzeit mit Doppelpunkt eingeben, z. B. 09:30 oder 18:00'] }
+                  - { label: "bis", name: bis, widget: string, required: false, pattern: ['^$|^([01][0-9]|2[0-3]):[0-5][0-9]$', 'Bitte als Uhrzeit mit Doppelpunkt eingeben, z. B. 09:30 oder 18:00'] }
+              - label: "Donnerstag"
+                name: do
+                widget: object
+                summary: "{{fields.von}}–{{fields.bis}}"
+                fields:
+                  - { label: "geschlossen", name: geschlossen, widget: boolean, default: false }
+                  - { label: "von", name: von, widget: string, required: false, pattern: ['^$|^([01][0-9]|2[0-3]):[0-5][0-9]$', 'Bitte als Uhrzeit mit Doppelpunkt eingeben, z. B. 09:30 oder 18:00'] }
+                  - { label: "bis", name: bis, widget: string, required: false, pattern: ['^$|^([01][0-9]|2[0-3]):[0-5][0-9]$', 'Bitte als Uhrzeit mit Doppelpunkt eingeben, z. B. 09:30 oder 18:00'] }
+              - label: "Freitag"
+                name: fr
+                widget: object
+                summary: "{{fields.von}}–{{fields.bis}}"
+                fields:
+                  - { label: "geschlossen", name: geschlossen, widget: boolean, default: false }
+                  - { label: "von", name: von, widget: string, required: false, pattern: ['^$|^([01][0-9]|2[0-3]):[0-5][0-9]$', 'Bitte als Uhrzeit mit Doppelpunkt eingeben, z. B. 09:30 oder 18:00'] }
+                  - { label: "bis", name: bis, widget: string, required: false, pattern: ['^$|^([01][0-9]|2[0-3]):[0-5][0-9]$', 'Bitte als Uhrzeit mit Doppelpunkt eingeben, z. B. 09:30 oder 18:00'] }
+              - label: "Samstag"
+                name: sa
+                widget: object
+                summary: "{{fields.von}}–{{fields.bis}}"
+                fields:
+                  - { label: "geschlossen", name: geschlossen, widget: boolean, default: false }
+                  - { label: "von", name: von, widget: string, required: false, pattern: ['^$|^([01][0-9]|2[0-3]):[0-5][0-9]$', 'Bitte als Uhrzeit mit Doppelpunkt eingeben, z. B. 09:30 oder 18:00'] }
+                  - { label: "bis", name: bis, widget: string, required: false, pattern: ['^$|^([01][0-9]|2[0-3]):[0-5][0-9]$', 'Bitte als Uhrzeit mit Doppelpunkt eingeben, z. B. 09:30 oder 18:00'] }
+              - label: "Sonntag"
+                name: so
+                widget: object
+                summary: "{{fields.von}}–{{fields.bis}}"
+                fields:
+                  - { label: "geschlossen", name: geschlossen, widget: boolean, default: false }
+                  - { label: "von", name: von, widget: string, required: false, pattern: ['^$|^([01][0-9]|2[0-3]):[0-5][0-9]$', 'Bitte als Uhrzeit mit Doppelpunkt eingeben, z. B. 09:30 oder 18:00'] }
+                  - { label: "bis", name: bis, widget: string, required: false, pattern: ['^$|^([01][0-9]|2[0-3]):[0-5][0-9]$', 'Bitte als Uhrzeit mit Doppelpunkt eingeben, z. B. 09:30 oder 18:00'] }
+          - label: "Sondertage (Feiertage, Urlaub, andere Zeiten)"
+            name: sondertage
+            widget: list
+            label_singular: "Sondertag"
+            add_to_top: true
+            required: false
+            summary: "{{fields.datum | date('DD.MM.YYYY')}}"
+            hint: "Ein Sondertag gilt nur für dieses eine Datum und hat Vorrang vor den normalen Zeiten. Vergangene Sondertage werden automatisch ausgeblendet."
+            fields:
+              - { label: "Datum", name: datum, widget: datetime, date_format: "DD.MM.YYYY", time_format: false, format: "YYYY-MM-DD", picker_utc: true }
+              - { label: "ganzer Tag geschlossen", name: geschlossen, widget: boolean, default: true }
+              - { label: "von (nur wenn geöffnet)", name: von, widget: string, required: false, pattern: ['^$|^([01][0-9]|2[0-3]):[0-5][0-9]$', 'Bitte als Uhrzeit mit Doppelpunkt eingeben, z. B. 09:30 oder 18:00'] }
+              - { label: "bis (nur wenn geöffnet)", name: bis, widget: string, required: false, pattern: ['^$|^([01][0-9]|2[0-3]):[0-5][0-9]$', 'Bitte als Uhrzeit mit Doppelpunkt eingeben, z. B. 09:30 oder 18:00'] }
+              - label: "Notiz (optional), z. B. „Heiligabend“"
+                name: notiz
+                widget: object
+                collapsed: false
+                hint: "Nur Deutsch reicht – fehlt eine Übersetzung, wird der deutsche Text gezeigt."
+                summary: "{{fields.de}}"
+                fields:
+                  - { label: "Deutsch", name: de, widget: string, required: false }
+                  - { label: "Englisch", name: en, widget: string, required: false }
+                  - { label: "Koreanisch", name: ko, widget: string, required: false }
+                  - { label: "Japanisch", name: ja, widget: string, required: false }
+                  - { label: "Chinesisch", name: zh, widget: string, required: false }
+          - { label: "Telefon (Anzeige)", name: telefon_anzeige, widget: string, hint: "So wie die Nummer auf der Seite steht, z. B. 0176 62012031" }
+          - { label: "Telefon (zum Anrufen)", name: telefon_link, widget: string, hint: "Mit +49 und ohne Leerzeichen, z. B. +4917662012031" }
+          - { label: "Buchungslink (Shore)", name: buchungslink, widget: string, hint: "Die Sprache (locale=…) wird je Sprachfassung automatisch angepasst." }
+          - { label: "Instagram-Name", name: instagram_name, widget: string }
+          - { label: "Instagram-Link", name: instagram_link, widget: string }
+          - { label: "Google: Sterne", name: google_sterne, widget: number, value_type: float, min: 1, max: 5, step: 0.1 }
+          - { label: "Google: Anzahl Bewertungen", name: google_anzahl, widget: number, value_type: int, min: 0 }
+          - { label: "Google: Link zu den Bewertungen", name: google_link, widget: string }
+          - label: "Hinweis-Leiste ganz oben"
+            name: hinweisleiste
+            widget: object
+            hint: "Den Text der Leiste ändern Sie unter „Texte“ (pro Sprache). Nach dem Enddatum verschwindet die Leiste von selbst."
+            fields:
+              - { label: "Leiste anzeigen", name: aktiv, widget: boolean, default: false }
+              - { label: "anzeigen bis einschließlich", name: bis, widget: datetime, date_format: "DD.MM.YYYY", time_format: false, format: "YYYY-MM-DD", picker_utc: true, required: false }
+
+  - name: leistungen
+    label: "Leistungen & Preise (alle Sprachen)"
+    description: "Preise einmal eintragen – sie erscheinen in allen Sprachen richtig formatiert. Namen und Beschreibungen stehen je Sprache nebeneinander."
+    editor: { preview: false }
+    files:
+      - name: leistungen
+        label: "Leistungen & Preise"
+        file: le-vivant/content/leistungen.json
+        format: json
+        fields:
+          - label: "Kategorien"
+            name: kategorien
+            widget: list
+            label_singular: "Kategorie"
+            summary: "{{fields.name.de}}"
+            fields:
+              - label: "Name der Kategorie"
+                name: name
+                widget: object
+                collapsed: true
+                hint: ""
+                summary: "{{fields.de}}"
+                fields:
+                  - { label: "Deutsch", name: de, widget: string, required: true }
+                  - { label: "Englisch", name: en, widget: string, required: false }
+                  - { label: "Koreanisch", name: ko, widget: string, required: false }
+                  - { label: "Japanisch", name: ja, widget: string, required: false }
+                  - { label: "Chinesisch", name: zh, widget: string, required: false }
+              - label: "Leistungen"
+                name: leistungen
+                widget: list
+                collapsed: false
+                label_singular: "Leistung"
+                summary: "{{fields.name.de}} – {{fields.preis}} €"
+                fields:
+                  - label: "Name der Leistung"
+                    name: name
+                    widget: object
+                    collapsed: true
+                    hint: "Fachbegriffe (Korean Perm usw.) in allen Sprachen erkennbar lassen."
+                    summary: "{{fields.de}}"
+                    fields:
+                      - { label: "Deutsch", name: de, widget: string, required: true }
+                      - { label: "Englisch", name: en, widget: string, required: false }
+                      - { label: "Koreanisch", name: ko, widget: string, required: false }
+                      - { label: "Japanisch", name: ja, widget: string, required: false }
+                      - { label: "Chinesisch", name: zh, widget: string, required: false }
+                  - label: "Beschreibung (optional)"
+                    name: beschreibung
+                    widget: object
+                    collapsed: true
+                    hint: "Ein kurzer Satz. Leer lassen, wenn nicht nötig."
+                    summary: "{{fields.de}}"
+                    fields:
+                      - { label: "Deutsch", name: de, widget: text, required: false }
+                      - { label: "Englisch", name: en, widget: text, required: false }
+                      - { label: "Koreanisch", name: ko, widget: text, required: false }
+                      - { label: "Japanisch", name: ja, widget: text, required: false }
+                      - { label: "Chinesisch", name: zh, widget: text, required: false }
+                  - { label: "Preis in Euro", name: preis, widget: number, value_type: float, min: 0, step: 1, hint: "Nur die Zahl, z. B. 55 oder 42.50 (mit Punkt). Das €-Zeichen kommt automatisch." }
+                  - { label: "„ab“-Preis", name: ab, widget: boolean, default: true, hint: "Angehakt: „ab 55 €“" }
+                  - label: "Für wen?"
+                    name: fuer
+                    widget: select
+                    default: beide
+                    options:
+                      - { label: "Damen und Herren", value: beide }
+                      - { label: "nur Damen", value: damen }
+                      - { label: "nur Herren", value: herren }
+                  - label: "In „Glatt · Welle · Locke“ zeigen als"
+                    name: signature
+                    widget: select
+                    required: false
+                    default: ""
+                    hint: "Nur für die drei Spezialitäten. Jeder Schritt darf nur einmal vergeben sein."
+                    options:
+                      - { label: "– nicht dort zeigen –", value: "" }
+                      - { label: "Schritt 1: Glatt", value: glatt }
+                      - { label: "Schritt 2: Welle", value: welle }
+                      - { label: "Schritt 3: Locke", value: locke }
+
+  - name: texte
+    label: "Texte (pro Sprache)"
+    description: "Überschriften und Texte der Seite. Oben rechts im Editor können Sie zwischen den Sprachen wechseln oder zwei Sprachen nebeneinander zeigen. Fehlt eine Übersetzung, wird der deutsche Text gezeigt."
+    i18n: true
+    editor: { preview: false }
+    files:
+      - name: texte
+        label: "Alle Texte der Seite"
+        file: le-vivant/content/texte.json
+        format: json
+        i18n: true
+        fields:
+          - { label: "Google: Titel", name: seo_titel, widget: string, i18n: true, required: false, hint: "Erscheint als Überschrift bei Google und im Browser-Tab. Höchstens ca. 60 Zeichen." }
+          - { label: "Google: Beschreibung", name: seo_beschreibung, widget: text, i18n: true, required: false, hint: "Kurzer Text unter dem Titel bei Google. Ca. 140–160 Zeichen." }
+          - { label: "Sprung-Link (unsichtbar)", name: skip, widget: string, i18n: true, required: false, hint: "Für Tastatur- und Screenreader-Nutzer. Normalerweise nicht ändern." }
+          - { label: "Menü: Signature", name: nav_signatur, widget: string, i18n: true, required: false }
+          - { label: "Menü: Leistungen", name: nav_leistungen, widget: string, i18n: true, required: false }
+          - { label: "Menü: Salon", name: nav_salon, widget: string, i18n: true, required: false }
+          - { label: "Menü: Arbeiten", name: nav_arbeiten, widget: string, i18n: true, required: false }
+          - { label: "Menü: Besuch", name: nav_besuch, widget: string, i18n: true, required: false }
+          - { label: "Knopf: Termin buchen", name: btn_buchen, widget: string, i18n: true, required: false }
+          - { label: "Knopf: Anrufen", name: btn_anrufen, widget: string, i18n: true, required: false }
+          - { label: "Hinweis-Leiste: Text", name: hinweisleiste, widget: string, i18n: true, required: false, hint: "Wird nur gezeigt, wenn die Hinweis-Leiste unter „Einstellungen“ eingeschaltet ist." }
+          - { label: "Start: kleine Zeile über dem Satz", name: hero_zeile, widget: string, i18n: true, required: false }
+          - { label: "Start: Satz unter dem Schriftzug", name: hero_satz, widget: text, i18n: true, required: false }
+          - { label: "Start: Google-Bewertung", name: bewertung, widget: string, i18n: true, required: false, hint: "{wert} und {anzahl} werden automatisch ersetzt – bitte stehen lassen." }
+          - { label: "Live-Status: geöffnet", name: status_offen, widget: string, i18n: true, required: false, hint: "{zeit} = Schließzeit, wird automatisch eingesetzt." }
+          - { label: "Live-Status: geschlossen", name: status_zu, widget: string, i18n: true, required: false, hint: "{tag} und {zeit} = nächster Öffnungstag und -zeit, automatisch." }
+          - { label: "Live-Status: öffnet heute noch", name: status_zu_heute, widget: string, i18n: true, required: false, hint: "{zeit} wird automatisch eingesetzt." }
+          - { label: "Signature: kleine Zeile", name: sig_zeile, widget: string, i18n: true, required: false }
+          - { label: "Signature: Überschrift", name: sig_titel, widget: string, i18n: true, required: false }
+          - { label: "Signature: kurzer Text", name: sig_text, widget: text, i18n: true, required: false }
+          - { label: "Signature: Reiter 1 (glatt)", name: sig_tab_glatt, widget: string, i18n: true, required: false }
+          - { label: "Signature: Reiter 2 (Welle)", name: sig_tab_welle, widget: string, i18n: true, required: false }
+          - { label: "Signature: Reiter 3 (Locke)", name: sig_tab_locke, widget: string, i18n: true, required: false }
+          - { label: "Signature: Hinweis zum Drehen", name: sig_drehen, widget: string, i18n: true, required: false }
+          - { label: "Preis mit „ab“", name: preis_ab, widget: string, i18n: true, required: false, hint: "{preis} wird automatisch ersetzt, z. B. „ab {preis}“." }
+          - { label: "Leistungen: kleine Zeile", name: leis_zeile, widget: string, i18n: true, required: false }
+          - { label: "Leistungen: Überschrift", name: leis_titel, widget: string, i18n: true, required: false }
+          - { label: "Leistungen: Umschalter Damen", name: leis_damen, widget: string, i18n: true, required: false }
+          - { label: "Leistungen: Umschalter Herren", name: leis_herren, widget: string, i18n: true, required: false }
+          - { label: "Leistungen: Hinweis (blondiertes Haar)", name: leis_hinweis, widget: text, i18n: true, required: false }
+          - { label: "Leistungen: Link zur Buchung", name: leis_link, widget: string, i18n: true, required: false }
+          - { label: "Salon: kleine Zeile", name: salon_zeile, widget: string, i18n: true, required: false }
+          - { label: "Salon: Überschrift", name: salon_titel, widget: string, i18n: true, required: false }
+          - { label: "Salon: Text", name: salon_text, widget: text, i18n: true, required: false }
+          - { label: "Salon: Überschrift Team", name: team_titel, widget: string, i18n: true, required: false }
+          - { label: "Arbeiten: kleine Zeile", name: arb_zeile, widget: string, i18n: true, required: false }
+          - { label: "Arbeiten: Überschrift", name: arb_titel, widget: string, i18n: true, required: false }
+          - { label: "Arbeiten: Text", name: arb_text, widget: string, i18n: true, required: false }
+          - { label: "Arbeiten: Link zu Instagram", name: arb_link, widget: string, i18n: true, required: false }
+          - { label: "Besuch: kleine Zeile", name: bes_zeile, widget: string, i18n: true, required: false }
+          - { label: "Besuch: Überschrift", name: bes_titel, widget: string, i18n: true, required: false }
+          - { label: "Besuch: „Öffnungszeiten“", name: bes_zeiten, widget: string, i18n: true, required: false }
+          - { label: "Besuch: „heute“", name: bes_heute, widget: string, i18n: true, required: false }
+          - { label: "Besuch: „geschlossen“", name: bes_geschlossen, widget: string, i18n: true, required: false }
+          - { label: "Besuch: „Sondertage“", name: bes_sondertage, widget: string, i18n: true, required: false }
+          - { label: "Besuch: „Adresse“", name: bes_adresse, widget: string, i18n: true, required: false }
+          - { label: "Besuch: Anfahrt", name: bes_anfahrt, widget: string, i18n: true, required: false }
+          - { label: "Besuch: Link „Route planen“", name: bes_route, widget: string, i18n: true, required: false }
+          - { label: "Besuch: „Gut zu wissen“", name: bes_gut, widget: string, i18n: true, required: false }
+          - { label: "Besuch: Zahlung", name: bes_zahlung, widget: string, i18n: true, required: false }
+          - { label: "Besuch: WLAN", name: bes_wlan, widget: string, i18n: true, required: false }
+          - { label: "Karte: Hinweis vor dem Laden", name: karte_text, widget: text, i18n: true, required: false }
+          - { label: "Karte: Knopf", name: karte_btn, widget: string, i18n: true, required: false }
+          - { label: "Karte: Beschreibung (unsichtbar)", name: karte_titel, widget: string, i18n: true, required: false, hint: "Für Screenreader." }
+          - { label: "Fußzeile: Impressum", name: fuss_impressum, widget: string, i18n: true, required: false }
+          - { label: "Fußzeile: Datenschutz", name: fuss_datenschutz, widget: string, i18n: true, required: false }
+          - { label: "Fußzeile: „Sprache“", name: fuss_sprache, widget: string, i18n: true, required: false }
+          - { label: "Entwurfs-Hinweis", name: entwurf, widget: string, i18n: true, required: false, hint: "Steht oben und in der Fußzeile, solange die Seite ein Entwurf ist." }
+          - { label: "Sprach-Vorschlag: Text", name: sprachhinweis, widget: string, i18n: true, required: false, hint: "Wird Besuchern gezeigt, deren Browser diese Sprache eingestellt hat." }
+          - { label: "Sprach-Vorschlag: Link", name: sprachhinweis_btn, widget: string, i18n: true, required: false }
+          - { label: "Sprach-Vorschlag: Schließen (unsichtbar)", name: sprachhinweis_zu, widget: string, i18n: true, required: false }
+
+  - name: bilder
+    label: "Fotos (alle Sprachen)"
+    description: "Team, Salon und Galerie. Ein Foto gilt für alle Sprachen; nur die Bildbeschreibung (für Blinde und Google) gibt es pro Sprache."
+    editor: { preview: false }
+    files:
+      - name: team
+        label: "Salon & Team"
+        file: le-vivant/content/team.json
+        format: json
+        fields:
+          - { label: "Foto: Salon innen", name: salon_foto, widget: image, required: false, hint: "Hochformat wirkt am besten (4:5). Leer lassen = grauer Platzhalter." }
+          - label: "Bildbeschreibung Salon-Foto"
+            name: salon_alt
+            widget: object
+            collapsed: true
+            hint: "Was ist auf dem Foto zu sehen? Ein kurzer Satz."
+            summary: "{{fields.de}}"
+            fields:
+              - { label: "Deutsch", name: de, widget: string, required: true }
+              - { label: "Englisch", name: en, widget: string, required: false }
+              - { label: "Koreanisch", name: ko, widget: string, required: false }
+              - { label: "Japanisch", name: ja, widget: string, required: false }
+              - { label: "Chinesisch", name: zh, widget: string, required: false }
+          - label: "Team"
+            name: mitglieder
+            widget: list
+            label_singular: "Person"
+            summary: "{{fields.name}}"
+            fields:
+              - { label: "Foto", name: foto, widget: image, required: false, hint: "Hochformat 3:4. Leer lassen = Platzhalter „Foto: Team“." }
+              - { label: "Name", name: name, widget: string }
+              - label: "Rolle, z. B. „Inhaberin · Stylistin“"
+                name: rolle
+                widget: object
+                collapsed: true
+                hint: ""
+                summary: "{{fields.de}}"
+                fields:
+                  - { label: "Deutsch", name: de, widget: string, required: true }
+                  - { label: "Englisch", name: en, widget: string, required: false }
+                  - { label: "Koreanisch", name: ko, widget: string, required: false }
+                  - { label: "Japanisch", name: ja, widget: string, required: false }
+                  - { label: "Chinesisch", name: zh, widget: string, required: false }
+              - label: "Bildbeschreibung"
+                name: alt
+                widget: object
+                collapsed: true
+                hint: "Was ist auf dem Foto zu sehen?"
+                summary: "{{fields.de}}"
+                fields:
+                  - { label: "Deutsch", name: de, widget: string, required: true }
+                  - { label: "Englisch", name: en, widget: string, required: false }
+                  - { label: "Koreanisch", name: ko, widget: string, required: false }
+                  - { label: "Japanisch", name: ja, widget: string, required: false }
+                  - { label: "Chinesisch", name: zh, widget: string, required: false }
+
+      - name: galerie
+        label: "Galerie (Arbeiten)"
+        file: le-vivant/content/galerie.json
+        format: json
+        fields:
+          - label: "Bilder"
+            name: bilder
+            widget: list
+            label_singular: "Bild"
+            summary: "{{fields.alt.de}}"
+            hint: "Am besten 6 Bilder (das Raster ist dafür gestaltet). Reihenfolge per Ziehen ändern."
+            fields:
+              - { label: "Foto", name: bild, widget: image, hint: "Quadratisch, mindestens 900 × 900 Pixel." }
+              - label: "Bildbeschreibung"
+                name: alt
+                widget: object
+                collapsed: true
+                hint: "Was ist auf dem Foto zu sehen?"
+                summary: "{{fields.de}}"
+                fields:
+                  - { label: "Deutsch", name: de, widget: string, required: true }
+                  - { label: "Englisch", name: en, widget: string, required: false }
+                  - { label: "Koreanisch", name: ko, widget: string, required: false }
+                  - { label: "Japanisch", name: ja, widget: string, required: false }
+                  - { label: "Chinesisch", name: zh, widget: string, required: false }

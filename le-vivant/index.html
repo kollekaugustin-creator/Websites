@@ -1,251 +1,252 @@
 <!DOCTYPE html>
-<html lang="de">
-<head>
+<!-- Automatisch erzeugt aus werkzeuge/vorlage.html (node werkzeuge/vorrendern.mjs). Texte kommen aus dem CMS (content/*.json). -->
+<html lang="de" data-root="./"><head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>le vivant – Koreanischer Friseursalon in Düsseldorf</title>
-  <meta name="description" content="Korean Perm, Setting Perm und Magic Straightening im japanischen Viertel Düsseldorfs. Jetzt online Termin buchen.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Le VIVANT – Koreanischer Friseursalon in Düsseldorf</title>
+  <meta name="description" content="Korean Perm, Setting Perm und Magic Straightening im japanischen Viertel Düsseldorfs, 5 Minuten vom Hauptbahnhof. Jetzt online Termin buchen.">
   <!-- Entwurf: Suchmaschinen sollen die Seite noch nicht aufnehmen -->
   <meta name="robots" content="noindex, nofollow">
-  <link rel="preload" href="fonts/cormorant-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="fonts/jost-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="alternate" hreflang="de" href="https://verdant-otter-b71e26.netlify.app/le-vivant/">
+  <link rel="alternate" hreflang="en" href="https://verdant-otter-b71e26.netlify.app/le-vivant/en/">
+  <link rel="alternate" hreflang="ko" href="https://verdant-otter-b71e26.netlify.app/le-vivant/ko/">
+  <link rel="alternate" hreflang="ja" href="https://verdant-otter-b71e26.netlify.app/le-vivant/ja/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://verdant-otter-b71e26.netlify.app/le-vivant/zh/">
+  <link rel="alternate" hreflang="x-default" href="https://verdant-otter-b71e26.netlify.app/le-vivant/">
+  <meta name="theme-color" content="#1A1918">
+  <link rel="icon" href="media/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/cormorant-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin="">
+  <link rel="preload" href="fonts/jost-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin="">
   <link rel="stylesheet" href="style.css">
+  <script>
+    // Merkt sich die gewählte Sprache. Nur wer selbst eine Sprache gewählt hat,
+    // landet beim nächsten Besuch der deutschen Startseite direkt in seiner Sprache.
+    (function () {
+      var d = document.documentElement; d.className += " js";
+      try {
+        var s = localStorage.getItem("lv-sprache");
+        if (d.lang === "de" && s && s !== "de" && /^(en|ko|ja|zh)$/.test(s) && !/[?&]sprache=de/.test(location.search)) {
+          location.replace(d.getAttribute("data-root") + s + "/" + location.hash);
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <script type="module" src="js/seite.js"></script>
 </head>
 <body>
+  <a class="sprung" href="#inhalt" data-t="skip">Zum Inhalt springen</a>
 
-  <!-- 0. Entwurfs-Balken -->
-  <div class="draft-bar">Entwurf – nicht die offizielle Website von Le VIVANT</div>
+  <!-- Entwurfs-Leiste -->
+  <div class="leiste-entwurf"><p data-t="entwurf">Entwurf – nicht die offizielle Website von Le VIVANT</p></div>
 
-  <!-- 1. Kopfzeile -->
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="logo" href="#top" aria-label="le vivant – zum Seitenanfang">le vivant</a>
+  <!-- Hinweis-Leiste aus dem CMS (verschwindet nach dem Enddatum) -->
+  <div class="leiste-hinweis" data-hinweis="" hidden=""><p data-t="hinweisleiste">Beispiel: Am 24. und 31. Dezember schließen wir um 14 Uhr.</p></div>
 
-      <nav class="main-nav" id="main-nav" aria-label="Hauptmenü">
-        <ul>
-          <li><a href="#leistungen">leistungen</a></li>
-          <li><a href="#ueber-uns">über uns</a></li>
-          <li><a href="#galerie">galerie</a></li>
-          <li><a href="#kontakt">kontakt</a></li>
-        </ul>
+  <!-- Vorschlag, wenn der Browser eine andere Sprache bevorzugt -->
+  <div class="sprachvorschlag" data-vorschlag="" hidden="">
+    <p><span data-vorschlag-text=""></span> <a href="./" data-vorschlag-link=""></a></p>
+    <button type="button" class="sprachvorschlag-zu" data-vorschlag-zu=""><span aria-hidden="true">×</span><span class="vh" data-t="sprachhinweis_zu">Hinweis schließen</span></button>
+  </div>
+
+  <header class="kopf" data-kopf="">
+    <div class="kopf-innen">
+      <a class="logo" href="#top" aria-label="Le VIVANT">le vivant</a>
+      <nav class="nav" aria-label="Le VIVANT">
+        <a href="#signature" data-t="nav_signatur">Signature</a>
+        <a href="#leistungen" data-t="nav_leistungen">Leistungen</a>
+        <a href="#salon" data-t="nav_salon">Salon</a>
+        <a href="#arbeiten" data-t="nav_arbeiten">Arbeiten</a>
+        <a href="#besuch" data-t="nav_besuch">Besuch</a>
       </nav>
-
-      <a class="btn btn--small header-btn" href="https://connect.shore.com/bookings/le-vivant/services?locale=de" target="_blank" rel="noopener">Termin buchen</a>
-
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">
-        <span></span><span></span><span></span>
-        <span class="visually-hidden">Menü öffnen</span>
-      </button>
+      <nav class="sprachen" data-sprachen="" aria-label="Sprache · Language">
+        <a href="./" hreflang="de" lang="de" data-sprache-link="de" aria-current="true">DE</a>
+        <a href="en/" hreflang="en" lang="en" data-sprache-link="en">EN</a>
+        <a href="ko/" hreflang="ko" lang="ko" data-sprache-link="ko">한국어</a>
+        <a href="ja/" hreflang="ja" lang="ja" data-sprache-link="ja">日本語</a>
+        <a href="zh/" hreflang="zh-Hans" lang="zh-Hans" data-sprache-link="zh">中文</a>
+      </nav>
     </div>
   </header>
 
-  <main id="top">
+  <main id="inhalt">
 
-    <!-- 2. Hero -->
-    <section class="hero" aria-labelledby="hero-title">
-      <!-- Hintergrund-Video (Stock-Video von Pexels, frei nutzbar). Standbild: media/hero-poster.jpg -->
-      <div class="hero-image hero-media">
-        <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="media/hero-poster.jpg" aria-hidden="true">
-          <source src="media/hero.mp4" type="video/mp4">
-        </video>
-      </div>
-
-      <div class="hero-content">
-        <div class="container">
-          <div class="hero-card">
-            <h1 id="hero-title">Koreanische Haarkunst in Düsseldorf</h1>
-            <p class="hero-sub">Korean Perm, Setting Perm und Magic Straightening – im japanischen Viertel, 5 Minuten vom Hauptbahnhof.</p>
-            <div class="hero-actions">
-              <a class="btn" href="https://connect.shore.com/bookings/le-vivant/services?locale=de" target="_blank" rel="noopener">Termin buchen</a>
-              <a class="btn btn--outline" href="tel:+4917662012031">Anrufen</a>
-            </div>
-            <p class="rating"><a class="rating-link" href="https://www.google.com/search?q=Le+VIVANT+Kurf%C3%BCrstenstra%C3%9Fe+30+D%C3%BCsseldorf&amp;hl=de#lrd=0x47b8cb5c2083e5bd:0x6512e9e90244d34d,1" target="_blank" rel="noopener"><span>4,9</span><span class="rating-star" aria-hidden="true">★</span><span>bei Google · 283 Bewertungen</span><span class="rating-arrow" aria-hidden="true">→</span></a></p>
+    <!-- 1. Hero mit Shader „Seidenhaar“ -->
+    <section class="hero" id="top" data-hero="" data-dunkel="" aria-labelledby="hero-titel">
+      <canvas class="hero-canvas" aria-hidden="true"></canvas>
+      <div class="hero-inhalt">
+        <p class="hero-gruss" aria-hidden="true"><span data-gruss="">Willkommen</span></p>
+        <h1 class="hero-marke" id="hero-titel"><span class="vh">Le VIVANT – </span>le vivant</h1>
+        <div class="hero-text">
+          <p class="hero-zeile" data-t="hero_zeile">Koreanischer Friseursalon im japanischen Viertel Düsseldorfs</p>
+          <p class="hero-satz" data-t="hero_satz">Korean Perm, Setting Perm und Magic Straightening mit koreanischer Technik – fünf Minuten vom Hauptbahnhof.</p>
+          <div class="hero-aktionen">
+            <a class="knopf knopf--hell" data-link="buchen" href="https://connect.shore.com/bookings/le-vivant/services?locale=de" target="_blank" rel="noopener" data-t="btn_buchen">Termin buchen</a>
+            <a class="knopf knopf--linie" data-link="tel" href="tel:+4917662012031" data-t="btn_anrufen">Anrufen</a>
           </div>
+          <div class="hero-meta">
+            <a class="bewertung" data-link="google" href="https://www.google.com/search?q=Le+VIVANT+Kurf%C3%BCrstenstra%C3%9Fe+30+D%C3%BCsseldorf&amp;hl=de#lrd=0x47b8cb5c2083e5bd:0x6512e9e90244d34d,1" target="_blank" rel="noopener">
+              <svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M10 1.6l2.5 5.4 5.9.6-4.4 4 1.2 5.8L10 14.5l-5.2 2.9L6 11.6l-4.4-4 5.9-.6z" fill="currentColor"></path></svg>
+              <span data-bewertung="">4,9 bei Google&nbsp;· 283 Bewertungen</span>
+            </a>
+            <p class="status" data-status="" hidden=""><span class="status-punkt" aria-hidden="true"></span><span data-status-text=""></span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Signature „Glatt · Welle · Locke“ mit 3D-Strähne -->
+    <section class="signatur" id="signature" data-signatur="" aria-labelledby="sig-titel" data-stufe="0">
+      <div class="signatur-buehne">
+        <div class="signatur-kopf">
+          <p class="zeile"><span class="zeile-nr">01</span><span data-t="sig_zeile">Signature</span></p>
+          <h2 class="titel" id="sig-titel" data-t="sig_titel">Glatt&nbsp;· Welle&nbsp;· Locke</h2>
+          <p class="signatur-intro" data-t="sig_text">Darauf haben wir uns spezialisiert: Haar, das glatt fällt, sich weich wellt oder in klaren Locken springt.</p>
+        </div>
+        <div class="signatur-bild">
+          <canvas class="signatur-canvas" aria-hidden="true"></canvas>
+          <div class="signatur-standbilder" aria-hidden="true">
+            <img src="media/straehne-glatt.webp" alt="" width="700" height="900" loading="lazy" decoding="async" data-standbild="0" class="ist-aktiv">
+            <img src="media/straehne-welle.webp" alt="" width="700" height="900" loading="lazy" decoding="async" data-standbild="1">
+            <img src="media/straehne-locke.webp" alt="" width="700" height="900" loading="lazy" decoding="async" data-standbild="2">
+          </div>
+          <p class="signatur-drehen" data-t="sig_drehen">Ziehen, um die Strähne zu drehen</p>
+        </div>
+        <div class="signatur-text">
+          <div class="signatur-tabs" role="tablist" aria-labelledby="sig-titel">
+            <button type="button" role="tab" id="sig-tab-0" aria-controls="sig-panel-0" aria-selected="true" tabindex="0"><span class="tab-nr">01</span><span data-t="sig_tab_glatt">Glatt</span></button>
+            <button type="button" role="tab" id="sig-tab-1" aria-controls="sig-panel-1" aria-selected="false" tabindex="-1"><span class="tab-nr">02</span><span data-t="sig_tab_welle">Welle</span></button>
+            <button type="button" role="tab" id="sig-tab-2" aria-controls="sig-panel-2" aria-selected="false" tabindex="-1"><span class="tab-nr">03</span><span data-t="sig_tab_locke">Locke</span></button>
+          </div>
+          <div class="signatur-schritte" data-liste="signatur"><div class="schritt ist-aktiv" id="sig-panel-0" role="tabpanel" aria-labelledby="sig-tab-0" data-schritt="0"><h3 class="schritt-name">Magic Straightening</h3><p class="schritt-text">Dauerhafte Glättung für glattes, glänzendes Haar, das auch nach dem Waschen glatt bleibt.</p><p class="schritt-preis">ab 230&nbsp;€</p></div><div class="schritt" id="sig-panel-1" role="tabpanel" aria-labelledby="sig-tab-1" data-schritt="1" hidden=""><h3 class="schritt-name">Korean Perm</h3><p class="schritt-text">Sanfte, natürlich fallende Wellen nach koreanischer Technik – für mehr Volumen, ohne „gelockt“ auszusehen.</p><p class="schritt-preis">ab 150&nbsp;€</p></div><div class="schritt" id="sig-panel-2" role="tabpanel" aria-labelledby="sig-tab-2" data-schritt="2" hidden=""><h3 class="schritt-name">Setting Perm</h3><p class="schritt-text">Dauerwelle mit Wärme für definierte, sprungkräftige Locken, die auch lufttrocken in Form fallen.</p><p class="schritt-preis">ab 220&nbsp;€</p></div></div>
         </div>
       </div>
     </section>
 
     <!-- 3. Leistungen & Preise -->
-    <section class="section" id="leistungen" aria-labelledby="leistungen-title">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">leistungen</p>
-          <h2 class="section-title" id="leistungen-title">Leistungen &amp; Preise</h2>
+    <section class="leistungen" id="leistungen" aria-labelledby="leis-titel">
+      <div class="raster">
+        <div class="leis-kopf">
+          <p class="zeile"><span class="zeile-nr">02</span><span data-t="leis_zeile">Leistungen</span></p>
+          <h2 class="titel" id="leis-titel" data-t="leis_titel">Leistungen &amp; Preise</h2>
+          <div class="umschalter" role="group" aria-labelledby="leis-titel" data-umschalter="">
+            <button type="button" aria-pressed="true" data-fuer="damen" data-t="leis_damen">Damen</button>
+            <button type="button" aria-pressed="false" data-fuer="herren" data-t="leis_herren">Herren</button>
+          </div>
+          <p class="leis-hinweis" data-t="leis_hinweis">Dauerwelle und Glättung sind nicht auf blondiertem Haar möglich, Glättung nicht nach einer Keratin-Behandlung.</p>
         </div>
-
-        <ul class="services-grid">
-          <li class="service service--special"><h3>Korean Perm</h3><p class="service-desc">Sanfte, natürlich fallende Wellen nach koreanischer Technik – für mehr Volumen, ohne „gelockt“ auszusehen.</p><p class="service-price">ab <strong>150 €</strong></p></li>
-          <li class="service service--special"><h3>Setting Perm</h3><p class="service-desc">Dauerwelle mit Wärme für definierte, sprungkräftige Locken, die auch lufttrocken in Form fallen.</p><p class="service-price">ab <strong>220 €</strong></p></li>
-          <li class="service service--special"><h3>Magic Straightening</h3><p class="service-desc">Dauerhafte Glättung für glattes, glänzendes Haar, das auch nach dem Waschen glatt bleibt.</p><p class="service-price">ab <strong>230 €</strong></p></li>
-          <li class="service"><h3>Damenschnitt</h3><p class="service-price">ab <strong>55 €</strong></p></li>
-          <li class="service"><h3>Herrenschnitt</h3><p class="service-price">ab <strong>40 €</strong></p></li>
-          <li class="service"><h3>Farbe</h3><p class="service-price">ab <strong>80 €</strong></p></li>
-          <li class="service"><h3>Pflegebehandlung</h3><p class="service-price">ab <strong>50 €</strong></p></li>
-        </ul>
-
-        <p class="services-note">Dauerwelle und Glättung sind nicht auf blondiertem Haar möglich, Glättung nicht nach Keratin-Behandlung.</p>
-        <p class="services-link"><a class="text-link" href="https://connect.shore.com/bookings/le-vivant/services?locale=de" target="_blank" rel="noopener">Alle Preise &amp; Termin buchen →</a></p>
+        <div class="leis-liste">
+          <div data-liste="leistungen"><div class="kategorie"><h3 class="klein-titel">Spezialitäten</h3><ul><li class="posten" data-fuer="beide"><div><span class="posten-name">Magic Straightening</span><span class="posten-text">Dauerhafte Glättung für glattes, glänzendes Haar, das auch nach dem Waschen glatt bleibt.</span></div><span class="posten-preis">ab 230&nbsp;€</span></li><li class="posten" data-fuer="beide"><div><span class="posten-name">Korean Perm</span><span class="posten-text">Sanfte, natürlich fallende Wellen nach koreanischer Technik – für mehr Volumen, ohne „gelockt“ auszusehen.</span></div><span class="posten-preis">ab 150&nbsp;€</span></li><li class="posten" data-fuer="beide"><div><span class="posten-name">Setting Perm</span><span class="posten-text">Dauerwelle mit Wärme für definierte, sprungkräftige Locken, die auch lufttrocken in Form fallen.</span></div><span class="posten-preis">ab 220&nbsp;€</span></li></ul></div><div class="kategorie"><h3 class="klein-titel">Schnitt</h3><ul><li class="posten" data-fuer="damen"><div><span class="posten-name">Damenschnitt</span></div><span class="posten-preis">ab 55&nbsp;€</span></li><li class="posten" data-fuer="herren" hidden=""><div><span class="posten-name">Herrenschnitt</span></div><span class="posten-preis">ab 40&nbsp;€</span></li></ul></div><div class="kategorie"><h3 class="klein-titel">Farbe &amp; Pflege</h3><ul><li class="posten" data-fuer="beide"><div><span class="posten-name">Farbe</span></div><span class="posten-preis">ab 80&nbsp;€</span></li><li class="posten" data-fuer="beide"><div><span class="posten-name">Pflegebehandlung</span></div><span class="posten-preis">ab 50&nbsp;€</span></li></ul></div></div>
+          <a class="pfeil-link" data-link="buchen" href="https://connect.shore.com/bookings/le-vivant/services?locale=de" target="_blank" rel="noopener"><span data-t="leis_link">Alle Preise &amp; Termin buchen</span><span aria-hidden="true" class="pfeil">→</span></a>
+        </div>
       </div>
     </section>
 
-    <!-- 4. Über uns + Team -->
-    <section class="section section--white" id="ueber-uns" aria-labelledby="ueber-uns-title">
-      <div class="container">
-        <div class="about-grid">
-          <img class="about-image" src="media/salon-innen.jpg" alt="Salon innen mit runden, beleuchteten Spiegeln und schwarzen Friseurstühlen" width="1200" height="1500" loading="lazy">
-          <div>
-            <div class="section-head">
-              <p class="eyebrow">über uns</p>
-              <h2 class="section-title" id="ueber-uns-title">Le VIVANT</h2>
-            </div>
-            <p class="about-text">Le VIVANT steht für koreanische Haarkunst mitten in Düsseldorf. Wir sind spezialisiert auf Dauerwellen und Glättungen nach koreanischer Technik – präzise, typgerecht und mit hochwertiger Pflege.</p>
+    <!-- 4. Salon & Team -->
+    <section class="salon" id="salon" data-dunkel="" aria-labelledby="salon-titel">
+      <div class="raster">
+        <div class="salon-text">
+          <p class="zeile"><span class="zeile-nr">03</span><span data-t="salon_zeile">Salon &amp; Team</span></p>
+          <h2 class="titel" id="salon-titel" data-t="salon_titel">Koreanische Haarkunst in Düsseldorf</h2>
+          <p class="salon-absatz" data-t="salon_text">Le VIVANT ist auf Dauerwellen und Glättungen nach koreanischer Technik spezialisiert. Wir beraten in Ruhe, arbeiten präzise und typgerecht und verwenden hochwertige Pflege.</p>
+        </div>
+        <div class="salon-innen" data-liste="salonbild"><figure class="maske salon-bild ist-sichtbar"><picture><source type="image/webp" srcset="media/salon-innen-700.webp 700w, media/salon-innen-1200.webp 1200w" sizes="(min-width: 900px) 50vw, 100vw"><img alt="Salon innen mit runden, beleuchteten Spiegeln und schwarzen Friseurstühlen" loading="lazy" decoding="async" src="media/salon-innen-700.jpg" srcset="media/salon-innen-700.jpg 700w, media/salon-innen.jpg 1200w" sizes="(min-width: 900px) 50vw, 100vw"></picture></figure></div>
+        <div class="salon-team">
+          <h3 class="klein-titel" data-t="team_titel">Unser Team</h3>
+          <ul class="team-liste" data-liste="team"><li><figure class="maske team-bild ist-sichtbar"><picture><source type="image/webp" srcset="media/team-1-500.webp 500w, media/team-1-900.webp 900w" sizes="(min-width: 900px) 22vw, 60vw"><img alt="Friseurin mit Schere in der Hand" loading="lazy" decoding="async" src="media/team-1-500.jpg" srcset="media/team-1-500.jpg 500w, media/team-1.jpg 900w" sizes="(min-width: 900px) 22vw, 60vw"></picture></figure><p class="team-name">[PLATZHALTER] Name</p><p class="team-rolle">[PLATZHALTER] Rolle</p></li></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Arbeiten -->
+    <section class="arbeiten" id="arbeiten" aria-labelledby="arb-titel">
+      <div class="raster">
+        <div class="arb-kopf">
+          <p class="zeile"><span class="zeile-nr">04</span><span data-t="arb_zeile">Arbeiten</span></p>
+          <h2 class="titel" id="arb-titel" data-t="arb_titel">Aus dem Salon</h2>
+          <p class="arb-text" data-t="arb_text">Eine Auswahl unserer Arbeiten. Mehr zeigen wir auf Instagram.</p>
+          <a class="pfeil-link" data-link="instagram" href="https://www.instagram.com/le_vivant_de/" target="_blank" rel="noopener"><span data-t="arb_link">Mehr auf Instagram</span> <span data-wert="instagram">@le_vivant_de</span><span aria-hidden="true" class="pfeil">→</span></a>
+        </div>
+        <ul class="galerie" data-liste="galerie"><li class="galerie-1"><figure class="maske ist-sichtbar"><picture><source type="image/webp" srcset="media/galerie-2-480.webp 480w, media/galerie-2-900.webp 900w" sizes="(min-width: 900px) 40vw, 92vw"><img alt="Langes, glattes dunkles Haar" loading="lazy" decoding="async" src="media/galerie-2-480.jpg" srcset="media/galerie-2-480.jpg 480w, media/galerie-2.jpg 900w" sizes="(min-width: 900px) 40vw, 92vw"></picture></figure></li><li class="galerie-2"><figure class="maske ist-sichtbar"><picture><source type="image/webp" srcset="media/galerie-6-480.webp 480w, media/galerie-6-900.webp 900w" sizes="(min-width: 900px) 26vw, 46vw"><img alt="Mittellange dunkle Locken" loading="lazy" decoding="async" src="media/galerie-6-480.jpg" srcset="media/galerie-6-480.jpg 480w, media/galerie-6.jpg 900w" sizes="(min-width: 900px) 26vw, 46vw"></picture></figure></li><li class="galerie-3"><figure class="maske ist-sichtbar"><picture><source type="image/webp" srcset="media/galerie-4-480.webp 480w, media/galerie-4-900.webp 900w" sizes="(min-width: 900px) 26vw, 46vw"><img alt="Lange, wellige dunkle Haare" loading="lazy" decoding="async" src="media/galerie-4-480.jpg" srcset="media/galerie-4-480.jpg 480w, media/galerie-4.jpg 900w" sizes="(min-width: 900px) 26vw, 46vw"></picture></figure></li><li class="galerie-4"><figure class="maske ist-sichtbar"><picture><source type="image/webp" srcset="media/galerie-1-480.webp 480w, media/galerie-1-900.webp 900w" sizes="(min-width: 900px) 40vw, 92vw"><img alt="Zurückgebundenes dunkles Haar mit losen Strähnen" loading="lazy" decoding="async" src="media/galerie-1-480.jpg" srcset="media/galerie-1-480.jpg 480w, media/galerie-1.jpg 900w" sizes="(min-width: 900px) 40vw, 92vw"></picture></figure></li><li class="galerie-5"><figure class="maske ist-sichtbar"><picture><source type="image/webp" srcset="media/galerie-3-480.webp 480w, media/galerie-3-900.webp 900w" sizes="(min-width: 900px) 26vw, 46vw"><img alt="Lockiger Kurzhaarschnitt mit kurzen Seiten" loading="lazy" decoding="async" src="media/galerie-3-480.jpg" srcset="media/galerie-3-480.jpg 480w, media/galerie-3.jpg 900w" sizes="(min-width: 900px) 26vw, 46vw"></picture></figure></li><li class="galerie-6"><figure class="maske ist-sichtbar"><picture><source type="image/webp" srcset="media/galerie-5-480.webp 480w, media/galerie-5-900.webp 900w" sizes="(min-width: 900px) 26vw, 46vw"><img alt="Blonder Pony-Schnitt" loading="lazy" decoding="async" src="media/galerie-5-480.jpg" srcset="media/galerie-5-480.jpg 480w, media/galerie-5.jpg 900w" sizes="(min-width: 900px) 26vw, 46vw"></picture></figure></li></ul>
+      </div>
+    </section>
+
+    <!-- 6. Besuch -->
+    <section class="besuch" id="besuch" aria-labelledby="bes-titel">
+      <div class="raster">
+        <div class="bes-kopf">
+          <p class="zeile"><span class="zeile-nr">05</span><span data-t="bes_zeile">Besuch</span></p>
+          <h2 class="titel" id="bes-titel" data-t="bes_titel">Kommen Sie vorbei</h2>
+        </div>
+        <div class="bes-zeiten">
+          <h3 class="klein-titel" data-t="bes_zeiten">Öffnungszeiten</h3>
+          <table class="zeiten">
+            <caption class="vh" data-t="bes_zeiten">Öffnungszeiten</caption>
+            <tbody data-liste="zeiten"><tr><th scope="row">Montag</th><td>10:00 – 16:00</td></tr><tr><th scope="row">Dienstag</th><td>10:00 – 18:00</td></tr><tr><th scope="row">Mittwoch</th><td>10:00 – 18:00</td></tr><tr><th scope="row">Donnerstag</th><td>10:00 – 18:00</td></tr><tr><th scope="row">Freitag</th><td>10:00 – 18:00</td></tr><tr><th scope="row">Samstag</th><td>09:00 – 17:00</td></tr><tr class="ist-zu"><th scope="row">Sonntag</th><td>geschlossen</td></tr></tbody>
+          </table>
+          <div class="sondertage" data-sondertage="" hidden="">
+            <h4 class="klein-titel" data-t="bes_sondertage">Sondertage</h4>
+            <ul data-liste="sondertage"></ul>
           </div>
         </div>
-
-        <div class="team">
-          <h3 class="team-title">Unser Team</h3>
-          <ul class="team-grid team-grid--solo">
-            <li class="team-card">
-              <img src="media/team-1.jpg" alt="Friseurin mit Schere in der Hand" width="900" height="1200" loading="lazy">
-              <p class="team-name">Name folgt</p>
-            </li>
+        <div class="bes-adresse">
+          <h3 class="klein-titel" data-t="bes_adresse">Adresse</h3>
+          <address class="adresse">Kurfürstenstraße 30<br>40211 Düsseldorf</address>
+          <p class="bes-anfahrt" data-t="bes_anfahrt">Im japanischen Viertel, 5 Minuten zu Fuß vom Hauptbahnhof.</p>
+          <p class="bes-kontakt"><a data-link="tel" href="tel:+4917662012031" data-wert="telefon">0176 62012031</a></p>
+          <a class="pfeil-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Kurf%C3%BCrstenstra%C3%9Fe+30,+40211+D%C3%BCsseldorf" target="_blank" rel="noopener"><span data-t="bes_route">Route planen</span><span aria-hidden="true" class="pfeil">→</span></a>
+          <h3 class="klein-titel klein-titel--abstand" data-t="bes_gut">Gut zu wissen</h3>
+          <ul class="gut-liste">
+            <li data-t="bes_zahlung">Zahlung mit EC- und Kreditkarte</li>
+            <li data-t="bes_wlan">WLAN für Gäste</li>
           </ul>
         </div>
-      </div>
-    </section>
-
-    <!-- 5. Galerie -->
-    <section class="section" id="galerie" aria-labelledby="galerie-title">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">galerie</p>
-          <h2 class="section-title" id="galerie-title">Unsere Arbeiten</h2>
-        </div>
-        <ul class="gallery-grid">
-          <li><img src="media/galerie-1.jpg" alt="Zurückgebundenes dunkles Haar mit losen Strähnen" width="900" height="900" loading="lazy"></li>
-          <li><img src="media/galerie-2.jpg" alt="Langes, glattes dunkles Haar" width="900" height="900" loading="lazy"></li>
-          <li><img src="media/galerie-3.jpg" alt="Lockiger Kurzhaarschnitt mit kurzen Seiten" width="900" height="900" loading="lazy"></li>
-          <li><img src="media/galerie-4.jpg" alt="Lange, wellige dunkle Haare" width="900" height="900" loading="lazy"></li>
-          <li><img src="media/galerie-5.jpg" alt="Blonder Pony-Schnitt" width="900" height="900" loading="lazy"></li>
-          <li><img src="media/galerie-6.jpg" alt="Mittellange dunkle Locken" width="900" height="900" loading="lazy"></li>
-        </ul>
-        <a class="text-link" href="https://www.instagram.com/le_vivant_de/" target="_blank" rel="noopener">Mehr auf Instagram →</a>
-      </div>
-    </section>
-
-    <!-- 6. Öffnungszeiten & Anfahrt -->
-    <section class="section section--white" id="anfahrt" aria-labelledby="anfahrt-title">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">besuch</p>
-          <h2 class="section-title" id="anfahrt-title">Öffnungszeiten &amp; Anfahrt</h2>
-        </div>
-
-        <div class="visit-grid">
-          <div>
-            <div class="info-block">
-              <h3>Öffnungszeiten</h3>
-              <dl class="hours">
-                <dt>Mo</dt><dd>10–16 Uhr</dd>
-                <dt>Di–Fr</dt><dd>10–18 Uhr</dd>
-                <dt>Sa</dt><dd>9–17 Uhr</dd>
-                <dt>So</dt><dd class="closed">geschlossen</dd>
-              </dl>
-            </div>
-
-            <div class="info-block">
-              <h3>Adresse</h3>
-              <address class="address">Kurfürstenstraße 30<br>40211 Düsseldorf</address>
-              <p class="address-hint">Im japanischen Viertel, 5 Minuten vom Hauptbahnhof</p>
-            </div>
-
-            <div class="info-block">
-              <ul class="extras">
-                <li>Zahlung mit EC- und Kreditkarte</li>
-                <li>WLAN für Gäste</li>
-              </ul>
-            </div>
-          </div>
-
-          <!-- Karte: wird erst nach Klick von Google geladen -->
-          <div class="map" id="map">
-            <div class="map-consent">
-              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
-              <p>Mit Klick wird die Karte von Google geladen. Dabei werden Daten an Google übertragen.</p>
-              <button class="btn" type="button" id="map-load">Karte laden</button>
-            </div>
+        <!-- Karte: wird erst nach Klick von Google geladen -->
+        <div class="karte" data-karte="">
+          <div class="karte-zustimmung">
+            <p data-t="karte_text">Mit Klick wird die Karte von Google geladen. Dabei werden Daten an Google übertragen.</p>
+            <button class="knopf knopf--dunkel" type="button" data-karte-laden="" data-t="karte_btn">Karte laden</button>
           </div>
         </div>
       </div>
     </section>
-
-    <!-- 7. Kontakt -->
-    <section class="section contact" id="kontakt" aria-labelledby="kontakt-title">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">kontakt</p>
-          <h2 class="section-title" id="kontakt-title">Wir freuen uns auf Sie</h2>
-        </div>
-        <ul class="contact-list">
-          <li>
-            <span class="contact-label">Telefon</span>
-            <a class="contact-value" href="tel:+4917662012031">0176 62012031</a>
-          </li>
-          <li>
-            <span class="contact-label">Instagram</span>
-            <a class="contact-value" href="https://www.instagram.com/le_vivant_de/" target="_blank" rel="noopener">@le_vivant_de</a>
-          </li>
-        </ul>
-        <a class="btn" href="https://connect.shore.com/bookings/le-vivant/services?locale=de" target="_blank" rel="noopener">Termin buchen</a>
-      </div>
-    </section>
-
   </main>
 
-  <!-- 8. Fußzeile -->
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <a class="footer-logo" href="#top">le vivant</a>
-      <ul class="footer-links">
-        <li><a href="impressum.html">Impressum</a></li>
-        <li><a href="datenschutz.html">Datenschutz</a></li>
-      </ul>
-      <div class="footer-meta">
-        <p>Entwurf – nicht die offizielle Website von Le VIVANT</p>
+  <!-- 7. Fußzeile -->
+  <footer class="fuss" data-dunkel="">
+    <div class="raster">
+      <p class="fuss-marke" aria-hidden="true">le vivant</p>
+      <div class="fuss-spalte">
+        <address class="fuss-adresse">Le VIVANT<br>Kurfürstenstraße 30<br>40211 Düsseldorf</address>
+        <p><a data-link="tel" href="tel:+4917662012031" data-wert="telefon">0176 62012031</a><br><a data-link="instagram" href="https://www.instagram.com/le_vivant_de/" target="_blank" rel="noopener" data-wert="instagram">@le_vivant_de</a></p>
+      </div>
+      <div class="fuss-spalte">
+        <ul class="fuss-links">
+          <li><a href="impressum.html" data-t="fuss_impressum">Impressum</a></li>
+          <li><a href="datenschutz.html" data-t="fuss_datenschutz">Datenschutz</a></li>
+        </ul>
+      </div>
+      <div class="fuss-spalte">
+        <p class="klein-titel" data-t="fuss_sprache">Sprache</p>
+        <nav class="sprachen sprachen--fuss" aria-label="Sprache · Language">
+          <a href="./" hreflang="de" lang="de" data-sprache-link="de" aria-current="true">Deutsch</a>
+          <a href="en/" hreflang="en" lang="en" data-sprache-link="en">English</a>
+          <a href="ko/" hreflang="ko" lang="ko" data-sprache-link="ko">한국어</a>
+          <a href="ja/" hreflang="ja" lang="ja" data-sprache-link="ja">日本語</a>
+          <a href="zh/" hreflang="zh-Hans" lang="zh-Hans" data-sprache-link="zh">中文</a>
+        </nav>
+      </div>
+      <div class="fuss-unten">
+        <p data-t="entwurf">Entwurf – nicht die offizielle Website von Le VIVANT</p>
         <p>© 2026 Le VIVANT</p>
       </div>
     </div>
   </footer>
 
-  <!-- Fester Button am Handy -->
-  <a class="btn sticky-book" href="https://connect.shore.com/bookings/le-vivant/services?locale=de" target="_blank" rel="noopener">Termin buchen</a>
+  <!-- Feste Leiste am Handy -->
+  <div class="handy-leiste" data-handy-leiste="">
+    <a class="knopf knopf--dunkel" data-link="buchen" href="https://connect.shore.com/bookings/le-vivant/services?locale=de" target="_blank" rel="noopener" data-t="btn_buchen">Termin buchen</a>
+    <a class="knopf knopf--linie-dunkel" data-link="tel" href="tel:+4917662012031" data-t="btn_anrufen">Anrufen</a>
+  </div>
 
-  <script>
-    // Handy-Menü auf- und zuklappen
-    var toggle = document.querySelector('.menu-toggle');
-    var nav = document.getElementById('main-nav');
-    toggle.addEventListener('click', function () {
-      var open = nav.classList.toggle('is-open');
-      toggle.setAttribute('aria-expanded', open);
-      toggle.querySelector('.visually-hidden').textContent = open ? 'Menü schließen' : 'Menü öffnen';
-    });
-    nav.querySelectorAll('a').forEach(function (link) {
-      link.addEventListener('click', function () {
-        nav.classList.remove('is-open');
-        toggle.setAttribute('aria-expanded', 'false');
-        toggle.querySelector('.visually-hidden').textContent = 'Menü öffnen';
-      });
-    });
 
-    // Google-Karte erst nach Klick laden
-    document.getElementById('map-load').addEventListener('click', function () {
-      var iframe = document.createElement('iframe');
-      iframe.src = 'https://www.google.com/maps?q=Kurf%C3%BCrstenstra%C3%9Fe+30,+40211+D%C3%BCsseldorf&output=embed';
-      iframe.title = 'Karte: Kurfürstenstraße 30, 40211 Düsseldorf';
-      iframe.loading = 'lazy';
-      iframe.referrerPolicy = 'no-referrer-when-downgrade';
-      document.getElementById('map').replaceChildren(iframe);
-    });
-  </script>
-</body>
-</html>
+</body></html>

@@ -1,0 +1,9 @@
+<!doctype html><meta charset=utf-8><title>Test Strähne</title><meta name="robots" content="noindex">
+<style>html,body{margin:0;height:100%;background:#F7F4EF}canvas{display:block;width:100vw;height:100vh}</style>
+<canvas id=c></canvas>
+<script type=module>
+import {start} from "../js/straehne.js";
+const q = new URLSearchParams(location.search);
+window.fx = start(document.getElementById('c'), {handy: q.has('handy')});
+if (q.has('f')) window.fx.einzelbild(+q.get('f'), q.has('g') ? +q.get('g') : -0.35);
+</script>

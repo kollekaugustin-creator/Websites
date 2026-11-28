@@ -1,0 +1,12 @@
+{
+  "mitglieder": [
+    {
+      "foto": "/le-vivant/media/team-1.jpg",
+      "name": "[PLATZHALTER] Name",
+      "rolle": { "de": "[PLATZHALTER] Rolle", "en": "[PLACEHOLDER] Role", "ko": "[PLACEHOLDER] 직함", "ja": "[PLACEHOLDER] 役職", "zh": "[PLACEHOLDER] 职位" },
+      "alt": { "de": "Friseurin mit Schere in der Hand", "en": "Hairdresser holding scissors", "ko": "가위를 든 헤어 디자이너", "ja": "はさみを手にした美容師", "zh": "手持剪刀的发型师" }
+    }
+  ],
+  "salon_foto": "/le-vivant/media/salon-innen.jpg",
+  "salon_alt": { "de": "Salon innen mit runden, beleuchteten Spiegeln und schwarzen Friseurstühlen", "en": "Inside the salon: round illuminated mirrors and black styling chairs", "ko": "둥근 조명 거울과 검은색 의자가 있는 살롱 내부", "ja": "丸いライト付きミラーと黒いスタイリングチェアが並ぶサロン店内", "zh": "沙龙内部：圆形灯光镜与黑色美发椅" }
+}

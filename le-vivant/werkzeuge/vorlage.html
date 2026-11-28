@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<!--
+  VORLAGE für alle fünf Sprachfassungen (index.html, en/, ko/, ja/, zh/).
+  Nicht direkt bearbeiten, was in den fertigen Seiten steht – die Texte kommen
+  aus content/*.json (CMS). Nach Änderungen an dieser Vorlage einmal
+  „node werkzeuge/vorrendern.mjs“ ausführen (siehe werkzeuge/LIESMICH.md).
+-->
+<html lang="de" data-root="../">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Le VIVANT</title>
+  <meta name="description" content="">
+  <!-- Entwurf: Suchmaschinen sollen die Seite noch nicht aufnehmen -->
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="alternate" hreflang="de" href="https://verdant-otter-b71e26.netlify.app/le-vivant/">
+  <link rel="alternate" hreflang="en" href="https://verdant-otter-b71e26.netlify.app/le-vivant/en/">
+  <link rel="alternate" hreflang="ko" href="https://verdant-otter-b71e26.netlify.app/le-vivant/ko/">
+  <link rel="alternate" hreflang="ja" href="https://verdant-otter-b71e26.netlify.app/le-vivant/ja/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://verdant-otter-b71e26.netlify.app/le-vivant/zh/">
+  <link rel="alternate" hreflang="x-default" href="https://verdant-otter-b71e26.netlify.app/le-vivant/">
+  <meta name="theme-color" content="#1A1918">
+  <link rel="icon" href="../media/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../fonts/cormorant-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/jost-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../style.css">
+  <script>
+    // Merkt sich die gewählte Sprache. Nur wer selbst eine Sprache gewählt hat,
+    // landet beim nächsten Besuch der deutschen Startseite direkt in seiner Sprache.
+    (function () {
+      var d = document.documentElement; d.className += " js";
+      try {
+        var s = localStorage.getItem("lv-sprache");
+        if (d.lang === "de" && s && s !== "de" && /^(en|ko|ja|zh)$/.test(s) && !/[?&]sprache=de/.test(location.search)) {
+          location.replace(d.getAttribute("data-root") + s + "/" + location.hash);
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <script type="module" src="../js/seite.js"></script>
+</head>
+<body>
+  <a class="sprung" href="#inhalt" data-t="skip">Zum Inhalt springen</a>
+
+  <!-- Entwurfs-Leiste -->
+  <div class="leiste-entwurf"><p data-t="entwurf">Entwurf – nicht die offizielle Website von Le VIVANT</p></div>
+
+  <!-- Hinweis-Leiste aus dem CMS (verschwindet nach dem Enddatum) -->
+  <div class="leiste-hinweis" data-hinweis hidden><p data-t="hinweisleiste"></p></div>
+
+  <!-- Vorschlag, wenn der Browser eine andere Sprache bevorzugt -->
+  <div class="sprachvorschlag" data-vorschlag hidden>
+    <p><span data-vorschlag-text></span> <a href="./" data-vorschlag-link></a></p>
+    <button type="button" class="sprachvorschlag-zu" data-vorschlag-zu><span aria-hidden="true">×</span><span class="vh" data-t="sprachhinweis_zu">Hinweis schließen</span></button>
+  </div>
+
+  <header class="kopf" data-kopf>
+    <div class="kopf-innen">
+      <a class="logo" href="#top" aria-label="Le VIVANT">le vivant</a>
+      <nav class="nav" aria-label="Le VIVANT">
+        <a href="#signature" data-t="nav_signatur">Signature</a>
+        <a href="#leistungen" data-t="nav_leistungen">Leistungen</a>
+        <a href="#salon" data-t="nav_salon">Salon</a>
+        <a href="#arbeiten" data-t="nav_arbeiten">Arbeiten</a>
+        <a href="#besuch" data-t="nav_besuch">Besuch</a>
+      </nav>
+      <nav class="sprachen" data-sprachen aria-label="Sprache · Language">
+        <a href="../" hreflang="de" lang="de" data-sprache-link="de">DE</a>
+        <a href="../en/" hreflang="en" lang="en" data-sprache-link="en">EN</a>
+        <a href="../ko/" hreflang="ko" lang="ko" data-sprache-link="ko">한국어</a>
+        <a href="../ja/" hreflang="ja" lang="ja" data-sprache-link="ja">日本語</a>
+        <a href="../zh/" hreflang="zh-Hans" lang="zh-Hans" data-sprache-link="zh">中文</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="inhalt">
+
+    <!-- 1. Hero mit Shader „Seidenhaar“ -->
+    <section class="hero" id="top" data-hero data-dunkel aria-labelledby="hero-titel">
+      <canvas class="hero-canvas" aria-hidden="true"></canvas>
+      <div class="hero-inhalt">
+        <p class="hero-gruss" aria-hidden="true"><span data-gruss>Willkommen</span></p>
+        <h1 class="hero-marke" id="hero-titel"><span class="vh">Le VIVANT – </span>le vivant</h1>
+        <div class="hero-text">
+          <p class="hero-zeile" data-t="hero_zeile"></p>
+          <p class="hero-satz" data-t="hero_satz"></p>
+          <div class="hero-aktionen">
+            <a class="knopf knopf--hell" data-link="buchen" href="#" target="_blank" rel="noopener" data-t="btn_buchen">Termin buchen</a>
+            <a class="knopf knopf--linie" data-link="tel" href="#" data-t="btn_anrufen">Anrufen</a>
+          </div>
+          <div class="hero-meta">
+            <a class="bewertung" data-link="google" href="#" target="_blank" rel="noopener">
+              <svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M10 1.6l2.5 5.4 5.9.6-4.4 4 1.2 5.8L10 14.5l-5.2 2.9L6 11.6l-4.4-4 5.9-.6z" fill="currentColor"/></svg>
+              <span data-bewertung></span>
+            </a>
+            <p class="status" data-status hidden><span class="status-punkt" aria-hidden="true"></span><span data-status-text></span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Signature „Glatt · Welle · Locke“ mit 3D-Strähne -->
+    <section class="signatur" id="signature" data-signatur aria-labelledby="sig-titel">
+      <div class="signatur-buehne">
+        <div class="signatur-kopf">
+          <p class="zeile"><span class="zeile-nr">01</span><span data-t="sig_zeile"></span></p>
+          <h2 class="titel" id="sig-titel" data-t="sig_titel"></h2>
+          <p class="signatur-intro" data-t="sig_text"></p>
+        </div>
+        <div class="signatur-bild">
+          <canvas class="signatur-canvas" aria-hidden="true"></canvas>
+          <div class="signatur-standbilder" aria-hidden="true">
+            <img src="../media/straehne-glatt.webp" alt="" width="700" height="900" loading="lazy" decoding="async" data-standbild="0">
+            <img src="../media/straehne-welle.webp" alt="" width="700" height="900" loading="lazy" decoding="async" data-standbild="1">
+            <img src="../media/straehne-locke.webp" alt="" width="700" height="900" loading="lazy" decoding="async" data-standbild="2">
+          </div>
+          <p class="signatur-drehen" data-t="sig_drehen"></p>
+        </div>
+        <div class="signatur-text">
+          <div class="signatur-tabs" role="tablist" aria-labelledby="sig-titel">
+            <button type="button" role="tab" id="sig-tab-0" aria-controls="sig-panel-0" aria-selected="true"><span class="tab-nr">01</span><span data-t="sig_tab_glatt"></span></button>
+            <button type="button" role="tab" id="sig-tab-1" aria-controls="sig-panel-1" aria-selected="false" tabindex="-1"><span class="tab-nr">02</span><span data-t="sig_tab_welle"></span></button>
+            <button type="button" role="tab" id="sig-tab-2" aria-controls="sig-panel-2" aria-selected="false" tabindex="-1"><span class="tab-nr">03</span><span data-t="sig_tab_locke"></span></button>
+          </div>
+          <div class="signatur-schritte" data-liste="signatur"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Leistungen & Preise -->
+    <section class="leistungen" id="leistungen" aria-labelledby="leis-titel">
+      <div class="raster">
+        <div class="leis-kopf">
+          <p class="zeile"><span class="zeile-nr">02</span><span data-t="leis_zeile"></span></p>
+          <h2 class="titel" id="leis-titel" data-t="leis_titel"></h2>
+          <div class="umschalter" role="group" aria-labelledby="leis-titel" data-umschalter>
+            <button type="button" aria-pressed="true" data-fuer="damen" data-t="leis_damen">Damen</button>
+            <button type="button" aria-pressed="false" data-fuer="herren" data-t="leis_herren">Herren</button>
+          </div>
+          <p class="leis-hinweis" data-t="leis_hinweis"></p>
+        </div>
+        <div class="leis-liste">
+          <div data-liste="leistungen"></div>
+          <a class="pfeil-link" data-link="buchen" href="#" target="_blank" rel="noopener"><span data-t="leis_link"></span><span aria-hidden="true" class="pfeil">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Salon & Team -->
+    <section class="salon" id="salon" data-dunkel aria-labelledby="salon-titel">
+      <div class="raster">
+        <div class="salon-text">
+          <p class="zeile"><span class="zeile-nr">03</span><span data-t="salon_zeile"></span></p>
+          <h2 class="titel" id="salon-titel" data-t="salon_titel"></h2>
+          <p class="salon-absatz" data-t="salon_text"></p>
+        </div>
+        <div class="salon-innen" data-liste="salonbild"></div>
+        <div class="salon-team">
+          <h3 class="klein-titel" data-t="team_titel"></h3>
+          <ul class="team-liste" data-liste="team"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Arbeiten -->
+    <section class="arbeiten" id="arbeiten" aria-labelledby="arb-titel">
+      <div class="raster">
+        <div class="arb-kopf">
+          <p class="zeile"><span class="zeile-nr">04</span><span data-t="arb_zeile"></span></p>
+          <h2 class="titel" id="arb-titel" data-t="arb_titel"></h2>
+          <p class="arb-text" data-t="arb_text"></p>
+          <a class="pfeil-link" data-link="instagram" href="#" target="_blank" rel="noopener"><span data-t="arb_link"></span> <span data-wert="instagram"></span><span aria-hidden="true" class="pfeil">→</span></a>
+        </div>
+        <ul class="galerie" data-liste="galerie"></ul>
+      </div>
+    </section>
+
+    <!-- 6. Besuch -->
+    <section class="besuch" id="besuch" aria-labelledby="bes-titel">
+      <div class="raster">
+        <div class="bes-kopf">
+          <p class="zeile"><span class="zeile-nr">05</span><span data-t="bes_zeile"></span></p>
+          <h2 class="titel" id="bes-titel" data-t="bes_titel"></h2>
+        </div>
+        <div class="bes-zeiten">
+          <h3 class="klein-titel" data-t="bes_zeiten"></h3>
+          <table class="zeiten">
+            <caption class="vh" data-t="bes_zeiten"></caption>
+            <tbody data-liste="zeiten"></tbody>
+          </table>
+          <div class="sondertage" data-sondertage hidden>
+            <h4 class="klein-titel" data-t="bes_sondertage"></h4>
+            <ul data-liste="sondertage"></ul>
+          </div>
+        </div>
+        <div class="bes-adresse">
+          <h3 class="klein-titel" data-t="bes_adresse"></h3>
+          <address class="adresse">Kurfürstenstraße 30<br>40211 Düsseldorf</address>
+          <p class="bes-anfahrt" data-t="bes_anfahrt"></p>
+          <p class="bes-kontakt"><a data-link="tel" href="#" data-wert="telefon"></a></p>
+          <a class="pfeil-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Kurf%C3%BCrstenstra%C3%9Fe+30,+40211+D%C3%BCsseldorf" target="_blank" rel="noopener"><span data-t="bes_route"></span><span aria-hidden="true" class="pfeil">→</span></a>
+          <h3 class="klein-titel klein-titel--abstand" data-t="bes_gut"></h3>
+          <ul class="gut-liste">
+            <li data-t="bes_zahlung"></li>
+            <li data-t="bes_wlan"></li>
+          </ul>
+        </div>
+        <!-- Karte: wird erst nach Klick von Google geladen -->
+        <div class="karte" data-karte>
+          <div class="karte-zustimmung">
+            <p data-t="karte_text"></p>
+            <button class="knopf knopf--dunkel" type="button" data-karte-laden data-t="karte_btn">Karte laden</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 7. Fußzeile -->
+  <footer class="fuss" data-dunkel>
+    <div class="raster">
+      <p class="fuss-marke" aria-hidden="true">le vivant</p>
+      <div class="fuss-spalte">
+        <address class="fuss-adresse">Le VIVANT<br>Kurfürstenstraße 30<br>40211 Düsseldorf</address>
+        <p><a data-link="tel" href="#" data-wert="telefon"></a><br><a data-link="instagram" href="#" target="_blank" rel="noopener" data-wert="instagram"></a></p>
+      </div>
+      <div class="fuss-spalte">
+        <ul class="fuss-links">
+          <li><a href="../impressum.html" data-t="fuss_impressum">Impressum</a></li>
+          <li><a href="../datenschutz.html" data-t="fuss_datenschutz">Datenschutz</a></li>
+        </ul>
+      </div>
+      <div class="fuss-spalte">
+        <p class="klein-titel" data-t="fuss_sprache">Sprache</p>
+        <nav class="sprachen sprachen--fuss" aria-label="Sprache · Language">
+          <a href="../" hreflang="de" lang="de" data-sprache-link="de">Deutsch</a>
+          <a href="../en/" hreflang="en" lang="en" data-sprache-link="en">English</a>
+          <a href="../ko/" hreflang="ko" lang="ko" data-sprache-link="ko">한국어</a>
+          <a href="../ja/" hreflang="ja" lang="ja" data-sprache-link="ja">日本語</a>
+          <a href="../zh/" hreflang="zh-Hans" lang="zh-Hans" data-sprache-link="zh">中文</a>
+        </nav>
+      </div>
+      <div class="fuss-unten">
+        <p data-t="entwurf">Entwurf – nicht die offizielle Website von Le VIVANT</p>
+        <p>© 2026 Le VIVANT</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Feste Leiste am Handy -->
+  <div class="handy-leiste" data-handy-leiste>
+    <a class="knopf knopf--dunkel" data-link="buchen" href="#" target="_blank" rel="noopener" data-t="btn_buchen">Termin buchen</a>
+    <a class="knopf knopf--linie-dunkel" data-link="tel" href="#" data-t="btn_anrufen">Anrufen</a>
+  </div>
+</body>
+</html>

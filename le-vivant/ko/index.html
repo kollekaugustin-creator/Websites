@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<!-- Automatisch erzeugt aus werkzeuge/vorlage.html (node werkzeuge/vorrendern.mjs). Texte kommen aus dem CMS (content/*.json). -->
+<html lang="ko" data-root="../"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Le VIVANT – 뒤셀도르프 한국 미용실</title>
+  <meta name="description" content="뒤셀도르프 일본인 거리에 있는 한국 미용실이에요. 코리안 펌, 셋팅펌, 매직 스트레이트를 중앙역에서 걸어서 5분 거리에서 만나 보세요. 온라인으로 예약할 수 있어요.">
+  <!-- Entwurf: Suchmaschinen sollen die Seite noch nicht aufnehmen -->
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="alternate" hreflang="de" href="https://verdant-otter-b71e26.netlify.app/le-vivant/">
+  <link rel="alternate" hreflang="en" href="https://verdant-otter-b71e26.netlify.app/le-vivant/en/">
+  <link rel="alternate" hreflang="ko" href="https://verdant-otter-b71e26.netlify.app/le-vivant/ko/">
+  <link rel="alternate" hreflang="ja" href="https://verdant-otter-b71e26.netlify.app/le-vivant/ja/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://verdant-otter-b71e26.netlify.app/le-vivant/zh/">
+  <link rel="alternate" hreflang="x-default" href="https://verdant-otter-b71e26.netlify.app/le-vivant/">
+  <meta name="theme-color" content="#1A1918">
+  <link rel="icon" href="../media/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../fonts/cormorant-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin="">
+  <link rel="preload" href="../fonts/jost-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin="">
+  <link rel="stylesheet" href="../style.css">
+  <script>
+    // Merkt sich die gewählte Sprache. Nur wer selbst eine Sprache gewählt hat,
+    // landet beim nächsten Besuch der deutschen Startseite direkt in seiner Sprache.
+    (function () {
+      var d = document.documentElement; d.className += " js";
+      try {
+        var s = localStorage.getItem("lv-sprache");
+        if (d.lang === "de" && s && s !== "de" && /^(en|ko|ja|zh)$/.test(s) && !/[?&]sprache=de/.test(location.search)) {
+          location.replace(d.getAttribute("data-root") + s + "/" + location.hash);
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <script type="module" src="../js/seite.js"></script>
+</head>
+<body>
+  <a class="sprung" href="#inhalt" data-t="skip">본문으로 바로 가기</a>
+
+  <!-- Entwurfs-Leiste -->
+  <div class="leiste-entwurf"><p data-t="entwurf">시안 – Le VIVANT 공식 웹사이트가 아니에요</p></div>
+
+  <!-- Hinweis-Leiste aus dem CMS (verschwindet nach dem Enddatum) -->
+  <div class="leiste-hinweis" data-hinweis="" hidden=""><p data-t="hinweisleiste">예시: 12월 24일과 31일은 오후 2시에 영업을 마쳐요.</p></div>
+
+  <!-- Vorschlag, wenn der Browser eine andere Sprache bevorzugt -->
+  <div class="sprachvorschlag" data-vorschlag="" hidden="">
+    <p><span data-vorschlag-text=""></span> <a href="./" data-vorschlag-link=""></a></p>
+    <button type="button" class="sprachvorschlag-zu" data-vorschlag-zu=""><span aria-hidden="true">×</span><span class="vh" data-t="sprachhinweis_zu">닫기</span></button>
+  </div>
+
+  <header class="kopf" data-kopf="">
+    <div class="kopf-innen">
+      <a class="logo" href="#top" aria-label="Le VIVANT">le vivant</a>
+      <nav class="nav" aria-label="Le VIVANT">
+        <a href="#signature" data-t="nav_signatur">시그니처</a>
+        <a href="#leistungen" data-t="nav_leistungen">시술</a>
+        <a href="#salon" data-t="nav_salon">살롱</a>
+        <a href="#arbeiten" data-t="nav_arbeiten">스타일</a>
+        <a href="#besuch" data-t="nav_besuch">오시는 길</a>
+      </nav>
+      <nav class="sprachen" data-sprachen="" aria-label="Sprache · Language">
+        <a href="../" hreflang="de" lang="de" data-sprache-link="de">DE</a>
+        <a href="../en/" hreflang="en" lang="en" data-sprache-link="en">EN</a>
+        <a href="../ko/" hreflang="ko" lang="ko" data-sprache-link="ko" aria-current="true">한국어</a>
+        <a href="../ja/" hreflang="ja" lang="ja" data-sprache-link="ja">日本語</a>
+        <a href="../zh/" hreflang="zh-Hans" lang="zh-Hans" data-sprache-link="zh">中文</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="inhalt">
+
+    <!-- 1. Hero mit Shader „Seidenhaar“ -->
+    <section class="hero" id="top" data-hero="" data-dunkel="" aria-labelledby="hero-titel">
+      <canvas class="hero-canvas" aria-hidden="true"></canvas>
+      <div class="hero-inhalt">
+        <p class="hero-gruss" aria-hidden="true"><span data-gruss="">Willkommen</span></p>
+        <h1 class="hero-marke" id="hero-titel"><span class="vh">Le VIVANT – </span>le vivant</h1>
+        <div class="hero-text">
+          <p class="hero-zeile" data-t="hero_zeile">뒤셀도르프 일본인 거리의 한국 미용실</p>
+          <p class="hero-satz" data-t="hero_satz">한국식 기술로 하는 코리안 펌, 셋팅펌, 매직 스트레이트. 중앙역에서 걸어서 5분이에요.</p>
+          <div class="hero-aktionen">
+            <a class="knopf knopf--hell" data-link="buchen" href="https://connect.shore.com/bookings/le-vivant/services?locale=en" target="_blank" rel="noopener" data-t="btn_buchen">예약하기</a>
+            <a class="knopf knopf--linie" data-link="tel" href="tel:+4917662012031" data-t="btn_anrufen">전화하기</a>
+          </div>
+          <div class="hero-meta">
+            <a class="bewertung" data-link="google" href="https://www.google.com/search?q=Le+VIVANT+Kurf%C3%BCrstenstra%C3%9Fe+30+D%C3%BCsseldorf&amp;hl=de#lrd=0x47b8cb5c2083e5bd:0x6512e9e90244d34d,1" target="_blank" rel="noopener">
+              <svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M10 1.6l2.5 5.4 5.9.6-4.4 4 1.2 5.8L10 14.5l-5.2 2.9L6 11.6l-4.4-4 5.9-.6z" fill="currentColor"></path></svg>
+              <span data-bewertung="">Google 평점 4.9&nbsp;· 리뷰 283개</span>
+            </a>
+            <p class="status" data-status="" hidden=""><span class="status-punkt" aria-hidden="true"></span><span data-status-text=""></span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Signature „Glatt · Welle · Locke“ mit 3D-Strähne -->
+    <section class="signatur" id="signature" data-signatur="" aria-labelledby="sig-titel" data-stufe="0">
+      <div class="signatur-buehne">
+        <div class="signatur-kopf">
+          <p class="zeile"><span class="zeile-nr">01</span><span data-t="sig_zeile">시그니처</span></p>
+          <h2 class="titel" id="sig-titel" data-t="sig_titel">스트레이트&nbsp;· 웨이브&nbsp;· 컬</h2>
+          <p class="signatur-intro" data-t="sig_text">저희가 가장 자신 있는 시술이에요. 차분하게 떨어지는 생머리, 부드러운 웨이브, 탄력 있는 컬까지 만들어 드려요.</p>
+        </div>
+        <div class="signatur-bild">
+          <canvas class="signatur-canvas" aria-hidden="true"></canvas>
+          <div class="signatur-standbilder" aria-hidden="true">
+            <img src="../media/straehne-glatt.webp" alt="" width="700" height="900" loading="lazy" decoding="async" data-standbild="0" class="ist-aktiv">
+            <img src="../media/straehne-welle.webp" alt="" width="700" height="900" loading="lazy" decoding="async" data-standbild="1">
+            <img src="../media/straehne-locke.webp" alt="" width="700" height="900" loading="lazy" decoding="async" data-standbild="2">
+          </div>
+          <p class="signatur-drehen" data-t="sig_drehen">드래그해서 머리카락을 돌려 보세요</p>
+        </div>
+        <div class="signatur-text">
+          <div class="signatur-tabs" role="tablist" aria-labelledby="sig-titel">
+            <button type="button" role="tab" id="sig-tab-0" aria-controls="sig-panel-0" aria-selected="true" tabindex="0"><span class="tab-nr">01</span><span data-t="sig_tab_glatt">스트레이트</span></button>
+            <button type="button" role="tab" id="sig-tab-1" aria-controls="sig-panel-1" aria-selected="false" tabindex="-1"><span class="tab-nr">02</span><span data-t="sig_tab_welle">웨이브</span></button>
+            <button type="button" role="tab" id="sig-tab-2" aria-controls="sig-panel-2" aria-selected="false" tabindex="-1"><span class="tab-nr">03</span><span data-t="sig_tab_locke">컬</span></button>
+          </div>
+          <div class="signatur-schritte" data-liste="signatur"><div class="schritt ist-aktiv" id="sig-panel-0" role="tabpanel" aria-labelledby="sig-tab-0" data-schritt="0"><h3 class="schritt-name">Magic Straightening (매직 스트레이트)</h3><p class="schritt-text">감고 나서도 곧게 유지되는, 윤기 있는 생머리를 오래 즐길 수 있어요.</p><p class="schritt-preis">€230부터</p></div><div class="schritt" id="sig-panel-1" role="tabpanel" aria-labelledby="sig-tab-1" data-schritt="1" hidden=""><h3 class="schritt-name">Korean Perm (코리안 펌)</h3><p class="schritt-text">한국식 기술로 자연스럽게 흐르는 부드러운 웨이브를 만들어요. 과하지 않게 볼륨을 살려 드려요.</p><p class="schritt-preis">€150부터</p></div><div class="schritt" id="sig-panel-2" role="tabpanel" aria-labelledby="sig-tab-2" data-schritt="2" hidden=""><h3 class="schritt-name">Setting Perm (셋팅펌)</h3><p class="schritt-text">열로 고정하는 펌이에요. 자연 건조만 해도 모양이 살아나는, 탄력 있는 컬을 만들어 드려요.</p><p class="schritt-preis">€220부터</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Leistungen & Preise -->
+    <section class="leistungen" id="leistungen" aria-labelledby="leis-titel">
+      <div class="raster">
+        <div class="leis-kopf">
+          <p class="zeile"><span class="zeile-nr">02</span><span data-t="leis_zeile">시술</span></p>
+          <h2 class="titel" id="leis-titel" data-t="leis_titel">시술 &amp; 가격</h2>
+          <div class="umschalter" role="group" aria-labelledby="leis-titel" data-umschalter="">
+            <button type="button" aria-pressed="true" data-fuer="damen" data-t="leis_damen">여성</button>
+            <button type="button" aria-pressed="false" data-fuer="herren" data-t="leis_herren">남성</button>
+          </div>
+          <p class="leis-hinweis" data-t="leis_hinweis">탈색한 모발에는 펌과 매직을 할 수 없어요. 케라틴 시술을 받은 모발에도 매직은 할 수 없어요.</p>
+        </div>
+        <div class="leis-liste">
+          <div data-liste="leistungen"><div class="kategorie"><h3 class="klein-titel">시그니처</h3><ul><li class="posten" data-fuer="beide"><div><span class="posten-name">Magic Straightening (매직 스트레이트)</span><span class="posten-text">감고 나서도 곧게 유지되는, 윤기 있는 생머리를 오래 즐길 수 있어요.</span></div><span class="posten-preis">€230부터</span></li><li class="posten" data-fuer="beide"><div><span class="posten-name">Korean Perm (코리안 펌)</span><span class="posten-text">한국식 기술로 자연스럽게 흐르는 부드러운 웨이브를 만들어요. 과하지 않게 볼륨을 살려 드려요.</span></div><span class="posten-preis">€150부터</span></li><li class="posten" data-fuer="beide"><div><span class="posten-name">Setting Perm (셋팅펌)</span><span class="posten-text">열로 고정하는 펌이에요. 자연 건조만 해도 모양이 살아나는, 탄력 있는 컬을 만들어 드려요.</span></div><span class="posten-preis">€220부터</span></li></ul></div><div class="kategorie"><h3 class="klein-titel">커트</h3><ul><li class="posten" data-fuer="damen"><div><span class="posten-name">여성 커트</span></div><span class="posten-preis">€55부터</span></li><li class="posten" data-fuer="herren" hidden=""><div><span class="posten-name">남성 커트</span></div><span class="posten-preis">€40부터</span></li></ul></div><div class="kategorie"><h3 class="klein-titel">염색 &amp; 케어</h3><ul><li class="posten" data-fuer="beide"><div><span class="posten-name">염색</span></div><span class="posten-preis">€80부터</span></li><li class="posten" data-fuer="beide"><div><span class="posten-name">헤어 트리트먼트</span></div><span class="posten-preis">€50부터</span></li></ul></div></div>
+          <a class="pfeil-link" data-link="buchen" href="https://connect.shore.com/bookings/le-vivant/services?locale=en" target="_blank" rel="noopener"><span data-t="leis_link">전체 가격 보기 &amp; 예약하기</span><span aria-hidden="true" class="pfeil">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Salon & Team -->
+    <section class="salon" id="salon" data-dunkel="" aria-labelledby="salon-titel">
+      <div class="raster">
+        <div class="salon-text">
+          <p class="zeile"><span class="zeile-nr">03</span><span data-t="salon_zeile">살롱 &amp; 팀</span></p>
+          <h2 class="titel" id="salon-titel" data-t="salon_titel">뒤셀도르프에서 만나는 한국 헤어</h2>
+          <p class="salon-absatz" data-t="salon_text">Le VIVANT는 한국식 펌과 매직을 전문으로 하는 살롱이에요. 충분히 상담하고, 모발 타입에 맞게 꼼꼼하게 시술하며, 좋은 제품으로 관리해 드려요.</p>
+        </div>
+        <div class="salon-innen" data-liste="salonbild"><figure class="maske salon-bild ist-sichtbar"><picture><source type="image/webp" srcset="../media/salon-innen-700.webp 700w, ../media/salon-innen-1200.webp 1200w" sizes="(min-width: 900px) 50vw, 100vw"><img alt="둥근 조명 거울과 검은색 의자가 있는 살롱 내부" loading="lazy" decoding="async" src="../media/salon-innen-700.jpg" srcset="../media/salon-innen-700.jpg 700w, ../media/salon-innen.jpg 1200w" sizes="(min-width: 900px) 50vw, 100vw"></picture></figure></div>
+        <div class="salon-team">
+          <h3 class="klein-titel" data-t="team_titel">저희 팀</h3>
+          <ul class="team-liste" data-liste="team"><li><figure class="maske team-bild ist-sichtbar"><picture><source type="image/webp" srcset="../media/team-1-500.webp 500w, ../media/team-1-900.webp 900w" sizes="(min-width: 900px) 22vw, 60vw"><img alt="가위를 든 헤어 디자이너" loading="lazy" decoding="async" src="../media/team-1-500.jpg" srcset="../media/team-1-500.jpg 500w, ../media/team-1.jpg 900w" sizes="(min-width: 900px) 22vw, 60vw"></picture></figure><p class="team-name">[PLATZHALTER] Name</p><p class="team-rolle">[PLACEHOLDER] 직함</p></li></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Arbeiten -->
+    <section class="arbeiten" id="arbeiten" aria-labelledby="arb-titel">
+      <div class="raster">
+        <div class="arb-kopf">
+          <p class="zeile"><span class="zeile-nr">04</span><span data-t="arb_zeile">스타일</span></p>
+          <h2 class="titel" id="arb-titel" data-t="arb_titel">살롱의 스타일</h2>
+          <p class="arb-text" data-t="arb_text">저희가 작업한 스타일 중 일부예요. 더 많은 사진은 인스타그램에서 볼 수 있어요.</p>
+          <a class="pfeil-link" data-link="instagram" href="https://www.instagram.com/le_vivant_de/" target="_blank" rel="noopener"><span data-t="arb_link">인스타그램에서 더 보기</span> <span data-wert="instagram">@le_vivant_de</span><span aria-hidden="true" class="pfeil">→</span></a>
+        </div>
+        <ul class="galerie" data-liste="galerie"><li class="galerie-1"><figure class="maske ist-sichtbar"><picture><source type="image/webp" srcset="../media/galerie-2-480.webp 480w, ../media/galerie-2-900.webp 900w" sizes="(min-width: 900px) 40vw, 92vw"><img alt="길고 곧은 흑발" loading="lazy" decoding="async" src="../media/galerie-2-480.jpg" srcset="../media/galerie-2-480.jpg 480w, ../media/galerie-2.jpg 900w" sizes="(min-width: 900px) 40vw, 92vw"></picture></figure></li><li class="galerie-2"><figure class="maske ist-sichtbar"><picture><source type="image/webp" srcset="../media/galerie-6-480.webp 480w, ../media/galerie-6-900.webp 900w" sizes="(min-width: 900px) 26vw, 46vw"><img alt="중간 길이의 어두운 컬" loading="lazy" decoding="async" src="../media/galerie-6-480.jpg" srcset="../media/galerie-6-480.jpg 480w, ../media/galerie-6.jpg 900w" sizes="(min-width: 900px) 26vw, 46vw"></picture></figure></li><li class="galerie-3"><figure class="maske ist-sichtbar"><picture><source type="image/webp" srcset="../media/galerie-4-480.webp 480w, ../media/galerie-4-900.webp 900w" sizes="(min-width: 900px) 26vw, 46vw"><img alt="길게 웨이브진 흑발" loading="lazy" decoding="async" src="../media/galerie-4-480.jpg" srcset="../media/galerie-4-480.jpg 480w, ../media/galerie-4.jpg 900w" sizes="(min-width: 900px) 26vw, 46vw"></picture></figure></li><li class="galerie-4"><figure class="maske ist-sichtbar"><picture><source type="image/webp" srcset="../media/galerie-1-480.webp 480w, ../media/galerie-1-900.webp 900w" sizes="(min-width: 900px) 40vw, 92vw"><img alt="잔머리를 살려 뒤로 묶은 흑발" loading="lazy" decoding="async" src="../media/galerie-1-480.jpg" srcset="../media/galerie-1-480.jpg 480w, ../media/galerie-1.jpg 900w" sizes="(min-width: 900px) 40vw, 92vw"></picture></figure></li><li class="galerie-5"><figure class="maske ist-sichtbar"><picture><source type="image/webp" srcset="../media/galerie-3-480.webp 480w, ../media/galerie-3-900.webp 900w" sizes="(min-width: 900px) 26vw, 46vw"><img alt="옆머리를 짧게 정리한 곱슬 숏컷" loading="lazy" decoding="async" src="../media/galerie-3-480.jpg" srcset="../media/galerie-3-480.jpg 480w, ../media/galerie-3.jpg 900w" sizes="(min-width: 900px) 26vw, 46vw"></picture></figure></li><li class="galerie-6"><figure class="maske ist-sichtbar"><picture><source type="image/webp" srcset="../media/galerie-5-480.webp 480w, ../media/galerie-5-900.webp 900w" sizes="(min-width: 900px) 26vw, 46vw"><img alt="앞머리가 있는 금발 헤어" loading="lazy" decoding="async" src="../media/galerie-5-480.jpg" srcset="../media/galerie-5-480.jpg 480w, ../media/galerie-5.jpg 900w" sizes="(min-width: 900px) 26vw, 46vw"></picture></figure></li></ul>
+      </div>
+    </section>
+
+    <!-- 6. Besuch -->
+    <section class="besuch" id="besuch" aria-labelledby="bes-titel">
+      <div class="raster">
+        <div class="bes-kopf">
+          <p class="zeile"><span class="zeile-nr">05</span><span data-t="bes_zeile">오시는 길</span></p>
+          <h2 class="titel" id="bes-titel" data-t="bes_titel">방문 안내</h2>
+        </div>
+        <div class="bes-zeiten">
+          <h3 class="klein-titel" data-t="bes_zeiten">영업시간</h3>
+          <table class="zeiten">
+            <caption class="vh" data-t="bes_zeiten">영업시간</caption>
+            <tbody data-liste="zeiten"><tr><th scope="row">월요일</th><td>10:00 – 16:00</td></tr><tr><th scope="row">화요일</th><td>10:00 – 18:00</td></tr><tr><th scope="row">수요일</th><td>10:00 – 18:00</td></tr><tr><th scope="row">목요일</th><td>10:00 – 18:00</td></tr><tr><th scope="row">금요일</th><td>10:00 – 18:00</td></tr><tr><th scope="row">토요일</th><td>09:00 – 17:00</td></tr><tr class="ist-zu"><th scope="row">일요일</th><td>휴무</td></tr></tbody>
+          </table>
+          <div class="sondertage" data-sondertage="" hidden="">
+            <h4 class="klein-titel" data-t="bes_sondertage">특별 영업일</h4>
+            <ul data-liste="sondertage"></ul>
+          </div>
+        </div>
+        <div class="bes-adresse">
+          <h3 class="klein-titel" data-t="bes_adresse">주소</h3>
+          <address class="adresse">Kurfürstenstraße 30<br>40211 Düsseldorf</address>
+          <p class="bes-anfahrt" data-t="bes_anfahrt">일본인 거리에 있어요. 중앙역(Hauptbahnhof)에서 걸어서 5분이에요.</p>
+          <p class="bes-kontakt"><a data-link="tel" href="tel:+4917662012031" data-wert="telefon">0176 62012031</a></p>
+          <a class="pfeil-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Kurf%C3%BCrstenstra%C3%9Fe+30,+40211+D%C3%BCsseldorf" target="_blank" rel="noopener"><span data-t="bes_route">길찾기</span><span aria-hidden="true" class="pfeil">→</span></a>
+          <h3 class="klein-titel klein-titel--abstand" data-t="bes_gut">알아 두세요</h3>
+          <ul class="gut-liste">
+            <li data-t="bes_zahlung">EC카드와 신용카드로 결제할 수 있어요</li>
+            <li data-t="bes_wlan">손님용 와이파이가 있어요</li>
+          </ul>
+        </div>
+        <!-- Karte: wird erst nach Klick von Google geladen -->
+        <div class="karte" data-karte="">
+          <div class="karte-zustimmung">
+            <p data-t="karte_text">버튼을 누르면 Google 지도를 불러와요. 이때 데이터가 Google로 전송돼요.</p>
+            <button class="knopf knopf--dunkel" type="button" data-karte-laden="" data-t="karte_btn">지도 보기</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 7. Fußzeile -->
+  <footer class="fuss" data-dunkel="">
+    <div class="raster">
+      <p class="fuss-marke" aria-hidden="true">le vivant</p>
+      <div class="fuss-spalte">
+        <address class="fuss-adresse">Le VIVANT<br>Kurfürstenstraße 30<br>40211 Düsseldorf</address>
+        <p><a data-link="tel" href="tel:+4917662012031" data-wert="telefon">0176 62012031</a><br><a data-link="instagram" href="https://www.instagram.com/le_vivant_de/" target="_blank" rel="noopener" data-wert="instagram">@le_vivant_de</a></p>
+      </div>
+      <div class="fuss-spalte">
+        <ul class="fuss-links">
+          <li><a href="../impressum.html" data-t="fuss_impressum">법적 고지 (Impressum, 독일어)</a></li>
+          <li><a href="../datenschutz.html" data-t="fuss_datenschutz">개인정보 처리방침 (Datenschutz, 독일어)</a></li>
+        </ul>
+      </div>
+      <div class="fuss-spalte">
+        <p class="klein-titel" data-t="fuss_sprache">언어</p>
+        <nav class="sprachen sprachen--fuss" aria-label="Sprache · Language">
+          <a href="../" hreflang="de" lang="de" data-sprache-link="de">Deutsch</a>
+          <a href="../en/" hreflang="en" lang="en" data-sprache-link="en">English</a>
+          <a href="../ko/" hreflang="ko" lang="ko" data-sprache-link="ko" aria-current="true">한국어</a>
+          <a href="../ja/" hreflang="ja" lang="ja" data-sprache-link="ja">日本語</a>
+          <a href="../zh/" hreflang="zh-Hans" lang="zh-Hans" data-sprache-link="zh">中文</a>
+        </nav>
+      </div>
+      <div class="fuss-unten">
+        <p data-t="entwurf">시안 – Le VIVANT 공식 웹사이트가 아니에요</p>
+        <p>© 2026 Le VIVANT</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Feste Leiste am Handy -->
+  <div class="handy-leiste" data-handy-leiste="">
+    <a class="knopf knopf--dunkel" data-link="buchen" href="https://connect.shore.com/bookings/le-vivant/services?locale=en" target="_blank" rel="noopener" data-t="btn_buchen">예약하기</a>
+    <a class="knopf knopf--linie-dunkel" data-link="tel" href="tel:+4917662012031" data-t="btn_anrufen">전화하기</a>
+  </div>
+
+
+</body></html>
