@@ -1,0 +1,72 @@
+{
+  "kategorien": [
+    {
+      "name": { "de": "Spezialitäten", "en": "Specialities", "ko": "시그니처", "ja": "スペシャリティ", "zh": "招牌项目" },
+      "leistungen": [
+        {
+          "name": { "de": "Magic Straightening", "en": "Magic Straightening", "ko": "Magic Straightening (매직 스트레이트)", "ja": "Magic Straightening（縮毛矯正）", "zh": "Magic Straightening（离子烫）" },
+          "beschreibung": {
+            "de": "Dauerhafte Glättung für glattes, glänzendes Haar, das auch nach dem Waschen glatt bleibt.",
+            "en": "Long-lasting straightening for smooth, glossy hair that stays straight after washing.",
+            "ko": "감고 나서도 곧게 유지되는, 윤기 있는 생머리를 오래 즐길 수 있어요.",
+            "ja": "洗っても戻らない、つややかでまっすぐな髪に。持続性のある縮毛矯正です。",
+            "zh": "持久拉直，让头发顺滑有光泽，洗后依然笔直。"
+          },
+          "preis": 230, "ab": true, "fuer": "beide", "signature": "glatt"
+        },
+        {
+          "name": { "de": "Korean Perm", "en": "Korean Perm", "ko": "Korean Perm (코리안 펌)", "ja": "Korean Perm（韓国パーマ）", "zh": "Korean Perm（韩式烫发）" },
+          "beschreibung": {
+            "de": "Sanfte, natürlich fallende Wellen nach koreanischer Technik – für mehr Volumen, ohne „gelockt“ auszusehen.",
+            "en": "Soft, naturally falling waves using Korean technique – more volume without looking permed.",
+            "ko": "한국식 기술로 자연스럽게 흐르는 부드러운 웨이브를 만들어요. 과하지 않게 볼륨을 살려 드려요.",
+            "ja": "韓国の技術による、自然に流れるやわらかなウェーブ。パーマらしさを出しすぎず、ふんわりとボリュームが出ます。",
+            "zh": "采用韩式技术，打造自然垂坠的柔和波浪，增加蓬松感又不显刻意。"
+          },
+          "preis": 150, "ab": true, "fuer": "beide", "signature": "welle"
+        },
+        {
+          "name": { "de": "Setting Perm", "en": "Setting Perm", "ko": "Setting Perm (셋팅펌)", "ja": "Setting Perm（デジタルパーマ）", "zh": "Setting Perm（数码烫）" },
+          "beschreibung": {
+            "de": "Dauerwelle mit Wärme für definierte, sprungkräftige Locken, die auch lufttrocken in Form fallen.",
+            "en": "A heat-set perm for defined, bouncy curls that keep their shape even when air-dried.",
+            "ko": "열로 고정하는 펌이에요. 자연 건조만 해도 모양이 살아나는, 탄력 있는 컬을 만들어 드려요.",
+            "ja": "熱で形を記憶させるパーマです。自然乾燥でもまとまる、弾力のあるはっきりとしたカールに仕上げます。",
+            "zh": "利用热力定型的烫发，打造清晰有弹性的卷发，自然风干也能保持造型。"
+          },
+          "preis": 220, "ab": true, "fuer": "beide", "signature": "locke"
+        }
+      ]
+    },
+    {
+      "name": { "de": "Schnitt", "en": "Cuts", "ko": "커트", "ja": "カット", "zh": "剪发" },
+      "leistungen": [
+        {
+          "name": { "de": "Damenschnitt", "en": "Women’s cut", "ko": "여성 커트", "ja": "レディースカット", "zh": "女士剪发" },
+          "beschreibung": { "de": "", "en": "", "ko": "", "ja": "", "zh": "" },
+          "preis": 55, "ab": true, "fuer": "damen", "signature": ""
+        },
+        {
+          "name": { "de": "Herrenschnitt", "en": "Men’s cut", "ko": "남성 커트", "ja": "メンズカット", "zh": "男士剪发" },
+          "beschreibung": { "de": "", "en": "", "ko": "", "ja": "", "zh": "" },
+          "preis": 40, "ab": true, "fuer": "herren", "signature": ""
+        }
+      ]
+    },
+    {
+      "name": { "de": "Farbe & Pflege", "en": "Colour & care", "ko": "염색 & 케어", "ja": "カラー・ケア", "zh": "染发与护理" },
+      "leistungen": [
+        {
+          "name": { "de": "Farbe", "en": "Colour", "ko": "염색", "ja": "カラー", "zh": "染发" },
+          "beschreibung": { "de": "", "en": "", "ko": "", "ja": "", "zh": "" },
+          "preis": 80, "ab": true, "fuer": "beide", "signature": ""
+        },
+        {
+          "name": { "de": "Pflegebehandlung", "en": "Hair treatment", "ko": "헤어 트리트먼트", "ja": "トリートメント", "zh": "头发护理" },
+          "beschreibung": { "de": "", "en": "", "ko": "", "ja": "", "zh": "" },
+          "preis": 50, "ab": true, "fuer": "beide", "signature": ""
+        }
+      ]
+    }
+  ]
+}

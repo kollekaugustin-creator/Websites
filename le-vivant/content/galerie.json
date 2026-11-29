@@ -1,0 +1,10 @@
+{
+  "bilder": [
+    { "bild": "/le-vivant/media/galerie-2.jpg", "alt": { "de": "Langes, glattes dunkles Haar", "en": "Long, straight dark hair", "ko": "길고 곧은 흑발", "ja": "長くまっすぐな黒髪", "zh": "黑色长直发" } },
+    { "bild": "/le-vivant/media/galerie-6.jpg", "alt": { "de": "Mittellange dunkle Locken", "en": "Medium-length dark curls", "ko": "중간 길이의 어두운 컬", "ja": "ミディアムレングスのダークカール", "zh": "中长深色卷发" } },
+    { "bild": "/le-vivant/media/galerie-4.jpg", "alt": { "de": "Lange, wellige dunkle Haare", "en": "Long, wavy dark hair", "ko": "길게 웨이브진 흑발", "ja": "長いウェーブの黒髪", "zh": "黑色长波浪发" } },
+    { "bild": "/le-vivant/media/galerie-1.jpg", "alt": { "de": "Zurückgebundenes dunkles Haar mit losen Strähnen", "en": "Dark hair tied back with loose strands", "ko": "잔머리를 살려 뒤로 묶은 흑발", "ja": "後れ毛を残してまとめた黒髪", "zh": "留有碎发的黑色束发" } },
+    { "bild": "/le-vivant/media/galerie-3.jpg", "alt": { "de": "Lockiger Kurzhaarschnitt mit kurzen Seiten", "en": "Curly short cut with short sides", "ko": "옆머리를 짧게 정리한 곱슬 숏컷", "ja": "サイドを短くしたカーリーショート", "zh": "两侧剪短的卷发短发" } },
+    { "bild": "/le-vivant/media/galerie-5.jpg", "alt": { "de": "Blonder Pony-Schnitt", "en": "Blonde cut with fringe", "ko": "앞머리가 있는 금발 헤어", "ja": "前髪のあるブロンドヘア", "zh": "带刘海的金色发型" } }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "oeffnungszeiten": {
+    "mo": { "geschlossen": false, "von": "10:00", "bis": "16:00" },
+    "di": { "geschlossen": false, "von": "10:00", "bis": "18:00" },
+    "mi": { "geschlossen": false, "von": "10:00", "bis": "18:00" },
+    "do": { "geschlossen": false, "von": "10:00", "bis": "18:00" },
+    "fr": { "geschlossen": false, "von": "10:00", "bis": "18:00" },
+    "sa": { "geschlossen": false, "von": "09:00", "bis": "17:00" },
+    "so": { "geschlossen": true, "von": "", "bis": "" }
+  },
+  "sondertage": [],
+  "telefon_anzeige": "0176 62012031",
+  "telefon_link": "+4917662012031",
+  "buchungslink": "https://connect.shore.com/bookings/le-vivant/services?locale=de",
+  "instagram_name": "@le_vivant_de",
+  "instagram_link": "https://www.instagram.com/le_vivant_de/",
+  "google_sterne": 4.9,
+  "google_anzahl": 283,
+  "google_link": "https://www.google.com/search?q=Le+VIVANT+Kurf%C3%BCrstenstra%C3%9Fe+30+D%C3%BCsseldorf&hl=de#lrd=0x47b8cb5c2083e5bd:0x6512e9e90244d34d,1",
+  "hinweisleiste": { "aktiv": false, "bis": "2026-12-31" }
+}

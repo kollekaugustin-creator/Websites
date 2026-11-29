@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<!-- Automatisch erzeugt aus werkzeuge/vorlage.html (node werkzeuge/vorrendern.mjs). Texte kommen aus dem CMS (content/*.json). -->
+<html lang="zh-Hans" data-root="../"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Le VIVANT – 杜塞尔多夫韩式美发沙龙</title>
+  <meta name="description" content="位于杜塞尔多夫日本街的韩式美发沙龙，提供韩式烫发、数码烫和离子烫，距中央火车站步行5分钟，支持在线预约。">
+  <!-- Entwurf: Suchmaschinen sollen die Seite noch nicht aufnehmen -->
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="alternate" hreflang="de" href="https://verdant-otter-b71e26.netlify.app/le-vivant/">
+  <link rel="alternate" hreflang="en" href="https://verdant-otter-b71e26.netlify.app/le-vivant/en/">
+  <link rel="alternate" hreflang="ko" href="https://verdant-otter-b71e26.netlify.app/le-vivant/ko/">
+  <link rel="alternate" hreflang="ja" href="https://verdant-otter-b71e26.netlify.app/le-vivant/ja/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://verdant-otter-b71e26.netlify.app/le-vivant/zh/">
+  <link rel="alternate" hreflang="x-default" href="https://verdant-otter-b71e26.netlify.app/le-vivant/">
+  <meta name="theme-color" content="#1A1918">
+  <link rel="icon" href="../media/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../fonts/cormorant-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin="">
+  <link rel="preload" href="../fonts/jost-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin="">
+  <link rel="stylesheet" href="../style.css">
+  <script>
+    // Merkt sich die gewählte Sprache. Nur wer selbst eine Sprache gewählt hat,
+    // landet beim nächsten Besuch der deutschen Startseite direkt in seiner Sprache.
+    (function () {
+      var d = document.documentElement; d.className += " js";
+      try {
+        var s = localStorage.getItem("lv-sprache");
+        if (d.lang === "de" && s && s !== "de" && /^(en|ko|ja|zh)$/.test(s) && !/[?&]sprache=de/.test(location.search)) {
+          location.replace(d.getAttribute("data-root") + s + "/" + location.hash);
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <script type="module" src="../js/seite.js"></script>
+</head>
+<body>
+  <a class="sprung" href="#inhalt" data-t="skip">跳到正文</a>
+
+  <!-- Entwurfs-Leiste -->
+  <div class="leiste-entwurf"><p data-t="entwurf">设计草案——并非Le VIVANT官方网站</p></div>
+
+  <!-- Hinweis-Leiste aus dem CMS (verschwindet nach dem Enddatum) -->
+  <div class="leiste-hinweis" data-hinweis="" hidden=""><p data-t="hinweisleiste">示例：12月24日和31日营业至14点。</p></div>
+
+  <!-- Vorschlag, wenn der Browser eine andere Sprache bevorzugt -->
+  <div class="sprachvorschlag" data-vorschlag="" hidden="">
+    <p><span data-vorschlag-text=""></span> <a href="./" data-vorschlag-link=""></a></p>
+    <button type="button" class="sprachvorschlag-zu" data-vorschlag-zu=""><span aria-hidden="true">×</span><span class="vh" data-t="sprachhinweis_zu">关闭</span></button>
+  </div>
+
+  <div class="kopf-platz">
+  <header class="kopf" data-kopf="">
+    <div class="kopf-innen">
+      <a class="logo" href="#top" aria-label="Le VIVANT">le vivant</a>
+      <nav class="nav" aria-label="Le VIVANT">
+        <a href="#signature" data-t="nav_signatur">招牌</a>
+        <a href="#leistungen" data-t="nav_leistungen">服务</a>
+        <a href="#salon" data-t="nav_salon">沙龙</a>
+        <a href="#arbeiten" data-t="nav_arbeiten">作品</a>
+        <a href="#besuch" data-t="nav_besuch">到店</a>
+      </nav>
+      <nav class="sprachen" data-sprachen="" aria-label="Sprache · Language">
+        <a href="../" hreflang="de" lang="de" data-sprache-link="de">DE</a>
+        <a href="../en/" hreflang="en" lang="en" data-sprache-link="en">EN</a>
+        <a href="../ko/" hreflang="ko" lang="ko" data-sprache-link="ko">한국어</a>
+        <a href="../ja/" hreflang="ja" lang="ja" data-sprache-link="ja">日本語</a>
+        <a href="../zh/" hreflang="zh-Hans" lang="zh-Hans" data-sprache-link="zh" aria-current="true">中文</a>
+      </nav>
+    </div>
+  </header>
+  </div>
+
+  <main id="inhalt">
+
+    <!-- 1. Hero mit Video (cottonbro studio / Pexels). Das Motiv liegt nie unter Schrift:
+         Desktop = geteiltes Layout (Text links, Video rechts), Handy = Video oben, Text darunter. -->
+    <section class="hero" id="top" data-hero="" aria-labelledby="hero-titel">
+      <div class="hero-medien" data-hero-medien="">
+        <picture>
+          <source type="image/webp" media="(max-aspect-ratio: 3/5)" srcset="../media/hero-handy.webp">
+          <img class="hero-poster" src="../media/hero-desktop.webp" alt="" width="1920" height="1012" fetchpriority="high" decoding="async">
+        </picture>
+        <video class="hero-video" muted="" loop="" playsinline="" preload="none" aria-hidden="true" tabindex="-1" data-hero-video=""></video>
+      </div>
+      <div class="hero-inhalt">
+        <div class="hero-kopf">
+          <p class="hero-gruss" aria-hidden="true"><span data-gruss="">Willkommen</span></p>
+          <h1 class="hero-marke" id="hero-titel"><span class="vh">Le VIVANT – </span>le vivant</h1>
+        </div>
+        <div class="hero-text">
+          <p class="hero-zeile" data-t="hero_zeile">杜塞尔多夫日本街的韩式美发沙龙</p>
+          <p class="hero-satz" data-t="hero_satz">以韩国技术打造韩式烫发、数码烫与离子烫，距中央火车站步行仅5分钟。</p>
+          <div class="hero-aktionen">
+            <a class="knopf knopf--dunkel" data-link="buchen" href="https://connect.shore.com/bookings/le-vivant/services?locale=en" target="_blank" rel="noopener" data-t="btn_buchen">预约</a>
+            <a class="knopf knopf--linie-dunkel" data-link="tel" href="tel:+4917662012031" data-t="btn_anrufen">致电</a>
+          </div>
+          <div class="hero-meta">
+            <a class="bewertung" data-link="google" href="https://www.google.com/search?q=Le+VIVANT+Kurf%C3%BCrstenstra%C3%9Fe+30+D%C3%BCsseldorf&amp;hl=de#lrd=0x47b8cb5c2083e5bd:0x6512e9e90244d34d,1" target="_blank" rel="noopener">
+              <svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M10 1.6l2.5 5.4 5.9.6-4.4 4 1.2 5.8L10 14.5l-5.2 2.9L6 11.6l-4.4-4 5.9-.6z" fill="currentColor"></path></svg>
+              <span data-bewertung="">Google评分 4.9&nbsp;· 283条评价</span>
+            </a>
+            <p class="status" data-status="" hidden=""><span class="status-punkt" aria-hidden="true"></span><span data-status-text=""></span></p>
+            <button class="hero-pause" type="button" data-hero-pause="" hidden="" aria-label="播放视频">
+              <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path data-pause-icon="" d="M8 5l11 7-11 7z" fill="currentColor"></path></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Signature „Glatt · Welle · Locke“ mit 3D-Strähne -->
+    <section class="signatur" id="signature" data-signatur="" aria-labelledby="sig-titel" data-stufe="0">
+      <div class="signatur-buehne">
+        <div class="signatur-kopf">
+          <p class="zeile"><span class="zeile-nr">01</span><span data-t="sig_zeile">招牌项目</span></p>
+          <h2 class="titel" id="sig-titel" data-t="sig_titel">直发&nbsp;· 波浪&nbsp;· 卷发</h2>
+          <p class="signatur-intro" data-t="sig_text">这是我们最擅长的项目：顺滑垂坠的直发、柔和的波浪，以及弹性十足的卷发。</p>
+        </div>
+        <div class="signatur-bild">
+          <canvas class="signatur-canvas" aria-hidden="true"></canvas>
+          <div class="signatur-standbilder" aria-hidden="true">
+            <img src="../media/straehne-glatt.webp" alt="" width="700" height="900" loading="lazy" decoding="async" data-standbild="0" class="ist-aktiv">
+            <img src="../media/straehne-welle.webp" alt="" width="700" height="900" loading="lazy" decoding="async" data-standbild="1">
+            <img src="../media/straehne-locke.webp" alt="" width="700" height="900" loading="lazy" decoding="async" data-standbild="2">
+          </div>
+          <p class="signatur-drehen" data-t="sig_drehen">拖动即可旋转发束</p>
+        </div>
+        <div class="signatur-text">
+          <div class="signatur-tabs" role="tablist" aria-labelledby="sig-titel">
+            <button type="button" role="tab" id="sig-tab-0" aria-controls="sig-panel-0" aria-selected="true" tabindex="0"><span class="tab-nr">01</span><span data-t="sig_tab_glatt">直发</span></button>
+            <button type="button" role="tab" id="sig-tab-1" aria-controls="sig-panel-1" aria-selected="false" tabindex="-1"><span class="tab-nr">02</span><span data-t="sig_tab_welle">波浪</span></button>
+            <button type="button" role="tab" id="sig-tab-2" aria-controls="sig-panel-2" aria-selected="false" tabindex="-1"><span class="tab-nr">03</span><span data-t="sig_tab_locke">卷发</span></button>
+          </div>
+          <div class="signatur-schritte" data-liste="signatur"><div class="schritt ist-aktiv" id="sig-panel-0" role="tabpanel" aria-labelledby="sig-tab-0" data-schritt="0"><h3 class="schritt-name">Magic Straightening（离子烫）</h3><p class="schritt-text">持久拉直，让头发顺滑有光泽，洗后依然笔直。</p><p class="schritt-preis">€230起</p></div><div class="schritt" id="sig-panel-1" role="tabpanel" aria-labelledby="sig-tab-1" data-schritt="1" hidden=""><h3 class="schritt-name">Korean Perm（韩式烫发）</h3><p class="schritt-text">采用韩式技术，打造自然垂坠的柔和波浪，增加蓬松感又不显刻意。</p><p class="schritt-preis">€150起</p></div><div class="schritt" id="sig-panel-2" role="tabpanel" aria-labelledby="sig-tab-2" data-schritt="2" hidden=""><h3 class="schritt-name">Setting Perm（数码烫）</h3><p class="schritt-text">利用热力定型的烫发，打造清晰有弹性的卷发，自然风干也能保持造型。</p><p class="schritt-preis">€220起</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Leistungen & Preise -->
+    <section class="leistungen" id="leistungen" aria-labelledby="leis-titel">
+      <div class="raster">
+        <div class="leis-kopf">
+          <p class="zeile"><span class="zeile-nr">02</span><span data-t="leis_zeile">服务</span></p>
+          <h2 class="titel" id="leis-titel" data-t="leis_titel">服务与价格</h2>
+          <div class="umschalter" role="group" aria-labelledby="leis-titel" data-umschalter="">
+            <button type="button" aria-pressed="true" data-fuer="damen" data-t="leis_damen">女士</button>
+            <button type="button" aria-pressed="false" data-fuer="herren" data-t="leis_herren">男士</button>
+          </div>
+          <p class="leis-hinweis" data-t="leis_hinweis">漂过的头发不能烫发或拉直；做过角蛋白护理的头发不能拉直。</p>
+        </div>
+        <div class="leis-liste">
+          <div data-liste="leistungen"><div class="kategorie"><h3 class="klein-titel">招牌项目</h3><ul><li class="posten" data-fuer="beide"><div><span class="posten-name">Magic Straightening（离子烫）</span><span class="posten-text">持久拉直，让头发顺滑有光泽，洗后依然笔直。</span></div><span class="posten-preis">€230起</span></li><li class="posten" data-fuer="beide"><div><span class="posten-name">Korean Perm（韩式烫发）</span><span class="posten-text">采用韩式技术，打造自然垂坠的柔和波浪，增加蓬松感又不显刻意。</span></div><span class="posten-preis">€150起</span></li><li class="posten" data-fuer="beide"><div><span class="posten-name">Setting Perm（数码烫）</span><span class="posten-text">利用热力定型的烫发，打造清晰有弹性的卷发，自然风干也能保持造型。</span></div><span class="posten-preis">€220起</span></li></ul></div><div class="kategorie"><h3 class="klein-titel">剪发</h3><ul><li class="posten" data-fuer="damen"><div><span class="posten-name">女士剪发</span></div><span class="posten-preis">€55起</span></li><li class="posten" data-fuer="herren" hidden=""><div><span class="posten-name">男士剪发</span></div><span class="posten-preis">€40起</span></li></ul></div><div class="kategorie"><h3 class="klein-titel">染发与护理</h3><ul><li class="posten" data-fuer="beide"><div><span class="posten-name">染发</span></div><span class="posten-preis">€80起</span></li><li class="posten" data-fuer="beide"><div><span class="posten-name">头发护理</span></div><span class="posten-preis">€50起</span></li></ul></div></div>
+          <a class="pfeil-link" data-link="buchen" href="https://connect.shore.com/bookings/le-vivant/services?locale=en" target="_blank" rel="noopener"><span data-t="leis_link">查看全部价格并预约</span><span aria-hidden="true" class="pfeil">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Salon & Team -->
+    <section class="salon" id="salon" data-dunkel="" aria-labelledby="salon-titel">
+      <div class="raster">
+        <div class="salon-text">
+          <p class="zeile"><span class="zeile-nr">03</span><span data-t="salon_zeile">沙龙与团队</span></p>
+          <h2 class="titel" id="salon-titel" data-t="salon_titel">在杜塞尔多夫体验韩式美发</h2>
+          <p class="salon-absatz" data-t="salon_text">Le VIVANT专注于韩式烫发与拉直。我们会耐心沟通，根据发质精准操作，并使用优质护理产品。</p>
+        </div>
+        <div class="salon-innen" data-liste="salonbild"><figure class="maske salon-bild ist-sichtbar"><picture><source type="image/webp" srcset="../media/salon-innen-700.webp 700w, ../media/salon-innen-1200.webp 1200w" sizes="(min-width: 900px) 50vw, 100vw"><img alt="沙龙内部：圆形灯光镜与黑色美发椅" loading="lazy" decoding="async" src="../media/salon-innen-700.jpg" srcset="../media/salon-innen-700.jpg 700w, ../media/salon-innen.jpg 1200w" sizes="(min-width: 900px) 50vw, 100vw"></picture></figure></div>
+        <div class="salon-team">
+          <h3 class="klein-titel" data-t="team_titel">我们的团队</h3>
+          <ul class="team-liste" data-liste="team"><li><figure class="maske team-bild ist-sichtbar"><picture><source type="image/webp" srcset="../media/team-1-500.webp 500w, ../media/team-1-900.webp 900w" sizes="(min-width: 900px) 22vw, 60vw"><img alt="手持剪刀的发型师" loading="lazy" decoding="async" src="../media/team-1-500.jpg" srcset="../media/team-1-500.jpg 500w, ../media/team-1.jpg 900w" sizes="(min-width: 900px) 22vw, 60vw"></picture></figure><p class="team-name">[PLATZHALTER] Name</p><p class="team-rolle">[PLACEHOLDER] 职位</p></li></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Arbeiten -->
+    <section class="arbeiten" id="arbeiten" aria-labelledby="arb-titel">
+      <div class="raster">
+        <div class="arb-kopf">
+          <p class="zeile"><span class="zeile-nr">04</span><span data-t="arb_zeile">作品</span></p>
+          <h2 class="titel" id="arb-titel" data-t="arb_titel">沙龙作品</h2>
+          <p class="arb-text" data-t="arb_text">以下是我们的部分作品，更多作品请见Instagram。</p>
+          <a class="pfeil-link" data-link="instagram" href="https://www.instagram.com/le_vivant_de/" target="_blank" rel="noopener"><span data-t="arb_link">在Instagram查看更多</span> <span data-wert="instagram">@le_vivant_de</span><span aria-hidden="true" class="pfeil">→</span></a>
+        </div>
+        <ul class="galerie" data-liste="galerie"><li class="galerie-1"><figure class="maske ist-sichtbar"><picture><source type="image/webp" srcset="../media/galerie-2-480.webp 480w, ../media/galerie-2-900.webp 900w" sizes="(min-width: 900px) 40vw, 92vw"><img alt="黑色长直发" loading="lazy" decoding="async" src="../media/galerie-2-480.jpg" srcset="../media/galerie-2-480.jpg 480w, ../media/galerie-2.jpg 900w" sizes="(min-width: 900px) 40vw, 92vw"></picture></figure></li><li class="galerie-2"><figure class="maske ist-sichtbar"><picture><source type="image/webp" srcset="../media/galerie-6-480.webp 480w, ../media/galerie-6-900.webp 900w" sizes="(min-width: 900px) 26vw, 46vw"><img alt="中长深色卷发" loading="lazy" decoding="async" src="../media/galerie-6-480.jpg" srcset="../media/galerie-6-480.jpg 480w, ../media/galerie-6.jpg 900w" sizes="(min-width: 900px) 26vw, 46vw"></picture></figure></li><li class="galerie-3"><figure class="maske ist-sichtbar"><picture><source type="image/webp" srcset="../media/galerie-4-480.webp 480w, ../media/galerie-4-900.webp 900w" sizes="(min-width: 900px) 26vw, 46vw"><img alt="黑色长波浪发" loading="lazy" decoding="async" src="../media/galerie-4-480.jpg" srcset="../media/galerie-4-480.jpg 480w, ../media/galerie-4.jpg 900w" sizes="(min-width: 900px) 26vw, 46vw"></picture></figure></li><li class="galerie-4"><figure class="maske ist-sichtbar"><picture><source type="image/webp" srcset="../media/galerie-1-480.webp 480w, ../media/galerie-1-900.webp 900w" sizes="(min-width: 900px) 40vw, 92vw"><img alt="留有碎发的黑色束发" loading="lazy" decoding="async" src="../media/galerie-1-480.jpg" srcset="../media/galerie-1-480.jpg 480w, ../media/galerie-1.jpg 900w" sizes="(min-width: 900px) 40vw, 92vw"></picture></figure></li><li class="galerie-5"><figure class="maske ist-sichtbar"><picture><source type="image/webp" srcset="../media/galerie-3-480.webp 480w, ../media/galerie-3-900.webp 900w" sizes="(min-width: 900px) 26vw, 46vw"><img alt="两侧剪短的卷发短发" loading="lazy" decoding="async" src="../media/galerie-3-480.jpg" srcset="../media/galerie-3-480.jpg 480w, ../media/galerie-3.jpg 900w" sizes="(min-width: 900px) 26vw, 46vw"></picture></figure></li><li class="galerie-6"><figure class="maske ist-sichtbar"><picture><source type="image/webp" srcset="../media/galerie-5-480.webp 480w, ../media/galerie-5-900.webp 900w" sizes="(min-width: 900px) 26vw, 46vw"><img alt="带刘海的金色发型" loading="lazy" decoding="async" src="../media/galerie-5-480.jpg" srcset="../media/galerie-5-480.jpg 480w, ../media/galerie-5.jpg 900w" sizes="(min-width: 900px) 26vw, 46vw"></picture></figure></li></ul>
+      </div>
+    </section>
+
+    <!-- 6. Besuch -->
+    <section class="besuch" id="besuch" aria-labelledby="bes-titel">
+      <div class="raster">
+        <div class="bes-kopf">
+          <p class="zeile"><span class="zeile-nr">05</span><span data-t="bes_zeile">到店</span></p>
+          <h2 class="titel" id="bes-titel" data-t="bes_titel">到店指南</h2>
+        </div>
+        <div class="bes-zeiten">
+          <h3 class="klein-titel" data-t="bes_zeiten">营业时间</h3>
+          <table class="zeiten">
+            <caption class="vh" data-t="bes_zeiten">营业时间</caption>
+            <tbody data-liste="zeiten"><tr><th scope="row">星期一</th><td>10:00 – 16:00</td></tr><tr><th scope="row">星期二</th><td>10:00 – 18:00</td></tr><tr><th scope="row">星期三</th><td>10:00 – 18:00</td></tr><tr><th scope="row">星期四</th><td>10:00 – 18:00</td></tr><tr><th scope="row">星期五</th><td>10:00 – 18:00</td></tr><tr><th scope="row">星期六</th><td>09:00 – 17:00</td></tr><tr class="ist-zu"><th scope="row">星期日</th><td>休息</td></tr></tbody>
+          </table>
+          <div class="sondertage" data-sondertage="" hidden="">
+            <h4 class="klein-titel" data-t="bes_sondertage">特别营业日</h4>
+            <ul data-liste="sondertage"></ul>
+          </div>
+        </div>
+        <div class="bes-adresse">
+          <h3 class="klein-titel" data-t="bes_adresse">地址</h3>
+          <address class="adresse">Kurfürstenstraße 30<br>40211 Düsseldorf</address>
+          <p class="bes-anfahrt" data-t="bes_anfahrt">位于日本街，距中央火车站（Hauptbahnhof）步行5分钟。</p>
+          <p class="bes-kontakt"><a data-link="tel" href="tel:+4917662012031" data-wert="telefon">0176 62012031</a></p>
+          <a class="pfeil-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Kurf%C3%BCrstenstra%C3%9Fe+30,+40211+D%C3%BCsseldorf" target="_blank" rel="noopener"><span data-t="bes_route">规划路线</span><span aria-hidden="true" class="pfeil">→</span></a>
+          <h3 class="klein-titel klein-titel--abstand" data-t="bes_gut">温馨提示</h3>
+          <ul class="gut-liste">
+            <li data-t="bes_zahlung">可使用EC卡和信用卡付款</li>
+            <li data-t="bes_wlan">店内提供无线网络</li>
+          </ul>
+        </div>
+        <!-- Karte: wird erst nach Klick von Google geladen -->
+        <div class="karte" data-karte="">
+          <div class="karte-zustimmung">
+            <p data-t="karte_text">点击后将加载Google地图，届时数据会传输给Google。</p>
+            <button class="knopf knopf--dunkel" type="button" data-karte-laden="" data-t="karte_btn">加载地图</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 7. Fußzeile -->
+  <footer class="fuss" data-dunkel="">
+    <div class="raster">
+      <p class="fuss-marke" aria-hidden="true">le vivant</p>
+      <div class="fuss-spalte">
+        <address class="fuss-adresse">Le VIVANT<br>Kurfürstenstraße 30<br>40211 Düsseldorf</address>
+        <p><a data-link="tel" href="tel:+4917662012031" data-wert="telefon">0176 62012031</a><br><a data-link="instagram" href="https://www.instagram.com/le_vivant_de/" target="_blank" rel="noopener" data-wert="instagram">@le_vivant_de</a></p>
+      </div>
+      <div class="fuss-spalte">
+        <ul class="fuss-links">
+          <li><a href="../impressum.html" data-t="fuss_impressum">法律声明（Impressum，德语）</a></li>
+          <li><a href="../datenschutz.html" data-t="fuss_datenschutz">隐私政策（Datenschutz，德语）</a></li>
+        </ul>
+      </div>
+      <div class="fuss-spalte">
+        <p class="klein-titel" data-t="fuss_sprache">语言</p>
+        <nav class="sprachen sprachen--fuss" aria-label="Sprache · Language">
+          <a href="../" hreflang="de" lang="de" data-sprache-link="de">Deutsch</a>
+          <a href="../en/" hreflang="en" lang="en" data-sprache-link="en">English</a>
+          <a href="../ko/" hreflang="ko" lang="ko" data-sprache-link="ko">한국어</a>
+          <a href="../ja/" hreflang="ja" lang="ja" data-sprache-link="ja">日本語</a>
+          <a href="../zh/" hreflang="zh-Hans" lang="zh-Hans" data-sprache-link="zh" aria-current="true">中文</a>
+        </nav>
+      </div>
+      <div class="fuss-unten">
+        <p data-t="entwurf">设计草案——并非Le VIVANT官方网站</p>
+        <p>© 2026 Le VIVANT</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Feste Leiste am Handy -->
+  <div class="handy-leiste" data-handy-leiste="">
+    <a class="knopf knopf--dunkel" data-link="buchen" href="https://connect.shore.com/bookings/le-vivant/services?locale=en" target="_blank" rel="noopener" data-t="btn_buchen">预约</a>
+    <a class="knopf knopf--linie-dunkel" data-link="tel" href="tel:+4917662012031" data-t="btn_anrufen">致电</a>
+  </div>
+
+
+</body></html>
